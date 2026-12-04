@@ -1,0 +1,8 @@
+.venv/
+data/
+__pycache__/
+*.ipynb_checkpoints
+.DS_Store
+.pytest_cache/
+logs/spark-events/
+results/per_user/

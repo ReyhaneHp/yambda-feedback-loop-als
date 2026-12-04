@@ -1,0 +1,12 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/04 10:27:03 WARN Utils: Your hostname, Reys-MacBook-Air.local, resolves to a loopback address: 127.0.0.1; using 192.168.20.17 instead (on interface en0)
+26/12/04 10:27:03 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/04 10:27:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/04 10:27:03 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+                   method  n_users    k  rank  wall_s  shuffle_bytes    ok     note
+0       mapInPandas_numpy     9208  100   128   16.77      332683569  True         
+1  recommendForUserSubset     9208  100   128   61.92       82869782  True  default

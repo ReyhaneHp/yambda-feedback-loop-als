@@ -1,0 +1,37 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/04 02:24:22 WARN Utils: Your hostname, Reys-MacBook-Air.local, resolves to a loopback address: 127.0.0.1; using 192.168.20.17 instead (on interface en0)
+26/12/04 02:24:22 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/04 02:24:23 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/04 02:24:23 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+checks pass: True
+CHECK [PASS] rq1_audit / gini_top1pct_counts_user_shares = True
+rec share of listens 0.4834 (paper 5B: 0.487); of Listen+ 0.5203; of likes 0.4303 (paper: 0.423)
+CHECK [PASS] rq1_audit / rec_share_of_listens_within_0.03_of_paper_0.487 = 0.483428078275925
+rq1_concentration.csv
+event,group,n_events,n_items_with_ge1,n_union_items,share_of_events,gini,top1pct_item_share,head_share,mean_item_pop
+listen_plus,organic,14121730,475910,631003,0.4796900929431761,0.8971444561476672,0.45507944139988515,0.21266834870798407,2007.0092017054567
+listen_plus,rec,15317548,410070,631003,0.5203099070568239,0.9111069027191725,0.4518673615385439,0.188456468359035,1617.490308892781
+listen_plus,all,29439278,631003,631003,1.0,0.8870750051345098,0.43455481482935826,0.20007066749395144,1804.3386627892164
+like,organic,502201,143358,181304,0.5697402933328493,0.696001957238448,0.24204651125744472,0.19825926272548242,53.73912238326885
+like,rec,379255,96801,181304,0.4302597066671507,0.7966324431852324,0.25704868755850285,0.20237834702245192,51.305377648284136
+like,all,881456,181304,181304,1.0,0.683254640799682,0.2417250549091503,0.2000315387268338,52.69198008749161
+
+rq1_overlap.csv
+jaccard_top1000,spearman_org_rec,spearman_both_gt0,spearman_nall_ge10,spearman_top10k,n_union_items,n_both_gt0,n_nall_ge10
+0.350438892640108,0.29025391921450383,0.6328577769610519,0.3850607550422358,0.24911308097503532,631003,254977,194313
+
+rq1_targets.csv
+phase,target,n_users,n_target_pairs,share_organic,share_in_train,share_not_in_catalog
+val,all,4627,127289,0.4064451759382193,0.6681174335567095,0.014054631586389976
+val,organic,3236,51736,1.0,0.7777369723210144,0.016622854492036487
+test,all,4599,127833,0.39972464074221836,0.6628804768721691,0.01405740301800007
+test,organic,3238,51098,1.0,0.7827703628322048,0.01751536263650244
+
+rq1_user_organic_share.csv
+min,p10,p25,median,p75,p90,max,n_users,n_users_zero_organic,spearman_share_vs_activity
+0.0,0.07303937143806301,0.2692307692307692,0.5391304347826087,0.8492753623188406,0.9873869703968893,1.0,9209,411,-0.18713650529782871
+
