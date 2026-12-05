@@ -171,7 +171,11 @@ src/fbloop/        16-module package: ingest, split, ALS, metrics, rerank, repor
 scripts/           01_ingest → 09_topk_timing  (run in order)
 results/           metrics.csv · SUMMARY.md · tables/ · runs.jsonl · checks.jsonl
 figures/           all plots used above
-docs/              ARCHITECTURE · REVIEW_1/2 · IMPLEMENTATION_NOTES · explainer/ (Persian guide)
+slides/            presentation deck + PDF + builder (16 slides)
+docs/              ARCHITECTURE · REVIEW_1/2 · IMPLEMENTATION_NOTES · CHANGES_v2
+                   explainer/ (29-page Persian guide) · proposal/ (Persian proposal)
+data/              data/README.md (download + license); raw data is git-ignored
+logs/              raw run logs (provenance; see logs/README.md)
 tests/             unit tests for the metrics
 ```
 
@@ -222,10 +226,16 @@ Every number above is traceable to a CSV in `results/tables/`; a plain-language 
 
 One test day only · no impression logs (we see consumption, not exposure, so findings are correlational) · offline evaluation only · Gini saturates (~0.99) so we lean on PopLift/head share · a single algorithm family (ALS).
 
+## 📄 License
+
+**All rights reserved.** See [`LICENSE`](LICENSE). The Yambda-50M dataset is subject to its own license; see the [Hugging Face dataset card](https://huggingface.co/datasets/yandex/yambda). The paper and references are cited, not redistributed.
+
 ## 📚 Learn more
 
 - 📘 **[Complete Persian guide (Word)](docs/explainer/Yambda_Project_Guide_FA.docx)** · [PDF](docs/explainer/Yambda_Project_Guide_FA.pdf) – the whole project from first principles, 29 pages.
-- 🏗️ [Architecture](docs/ARCHITECTURE.md) · [Implementation notes](docs/IMPLEMENTATION_NOTES.md)
+- 🎤 **[Presentation deck](slides/slides.pptx)** · [PDF backup](slides/slides-backup.pdf) – 16 slides, Persian/English.
+- 📝 **[Persian proposal](docs/proposal/Yambda_Project_Proposal_FA.docx)** – problem, RQ1–RQ3, data, method, evaluation, 3-week plan.
+- 🏗️ [Architecture](docs/ARCHITECTURE.md) · [Implementation notes](docs/IMPLEMENTATION_NOTES.md) · [Docs index](docs/README.md)
 - 🗃️ Dataset: [yandex/yambda](https://huggingface.co/datasets/yandex/yambda) · Paper: Ploshkin et al., *Yambda-5B*, [arXiv:2505.22238](https://arxiv.org/abs/2505.22238)
 - ALS for implicit feedback: Hu, Koren & Volinsky, *Collaborative Filtering for Implicit Feedback Datasets*, ICDM 2008.
 

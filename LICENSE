@@ -1,0 +1,11 @@
+Copyright (c) 2026 Erfan Shafiei Moghaddam, Reyhane Hadipour
+
+All rights reserved.
+
+This repository is shared for the Big Data course project. No permission is granted to use, copy, modify, or distribute the code, results, figures, or slides outside the course without written permission from the authors.
+
+Third-party material:
+- Yambda-50M is subject to its own dataset license. See the Hugging Face dataset card: https://huggingface.co/datasets/yandex/yambda
+- The paper and related references are cited, not redistributed. See `README.md`.
+
+If the authors want to open-source the code later, replace this file with an OSI-approved license (for example MIT) after agreeing with all authors.
