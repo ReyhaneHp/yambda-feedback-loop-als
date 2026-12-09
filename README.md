@@ -234,7 +234,7 @@ One test day only · no impression logs (we see consumption, not exposure, so fi
 
 - 📘 **[Complete Persian guide (Word)](docs/explainer/Yambda_Project_Guide_FA.docx)** · [PDF](docs/explainer/Yambda_Project_Guide_FA.pdf) – the whole project from first principles, 29 pages.
 - 🎤 **[Presentation deck](slides/slides.pptx)** · [PDF backup](slides/slides-backup.pdf) – 16 slides, Persian/English.
-- 📝 **[Persian proposal](docs/proposal/Yambda_Project_Proposal_FA.docx)** – problem, RQ1–RQ3, data, method, evaluation, 3-week plan.
+- 📝 **[Persian proposal](docs/proposal/Yambda_Project_Proposal_FA.docx)** – one-page proposal: problem, research questions and hypotheses, data, method, technology ([PDF](docs/proposal/Yambda_Project_Proposal_FA.pdf)).
 - 🏗️ [Architecture](docs/ARCHITECTURE.md) · [Implementation notes](docs/IMPLEMENTATION_NOTES.md) · [Docs index](docs/README.md)
 - 🗃️ Dataset: [yandex/yambda](https://huggingface.co/datasets/yandex/yambda) · Paper: Ploshkin et al., *Yambda-5B*, [arXiv:2505.22238](https://arxiv.org/abs/2505.22238)
 - ALS for implicit feedback: Hu, Koren & Volinsky, *Collaborative Filtering for Implicit Feedback Datasets*, ICDM 2008.

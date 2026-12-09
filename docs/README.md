@@ -4,7 +4,7 @@
 |---|---|
 | [`../README.md`](../README.md) | Project overview, key findings, method, results, reproduction |
 | [`explainer/Yambda_Project_Guide_FA.docx`](explainer/Yambda_Project_Guide_FA.docx) · [PDF](explainer/Yambda_Project_Guide_FA.pdf) | 29-page Persian guide, zero to results |
-| [`proposal/Yambda_Project_Proposal_FA.docx`](proposal/Yambda_Project_Proposal_FA.docx) | Persian project proposal: problem, RQ1–RQ3, data, method, evaluation, 3-week plan |
+| [`proposal/Yambda_Project_Proposal_FA.docx`](proposal/Yambda_Project_Proposal_FA.docx) | One-page Persian proposal: problem, research questions and hypotheses, data, method, technology (also as PDF) |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Full technical design: data model, split, ALS, evaluation, reporting |
 | [`IMPLEMENTATION_NOTES.md`](IMPLEMENTATION_NOTES.md) | Implementation decisions and caveats |
 | [`REVIEW_1.md`](REVIEW_1.md) · [`REVIEW_2.md`](REVIEW_2.md) | Two independent reviews; 10 issues found and fixed |
