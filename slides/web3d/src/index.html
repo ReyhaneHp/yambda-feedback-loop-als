@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حلقه‌ی بازخورد و سوگیری محبوبیت در Yambda-50M</title>
+<link rel="icon" href="data:,">
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<main id="stage">
+  <div id="slides"></div>
+  <div id="labels"></div>
+  <nav id="nav" aria-label="ناوبری ارائه">
+    <div class="ctl">
+      <button data-act="prev" aria-label="اسلاید قبلی" data-tip="اسلاید قبلی <kbd>←</kbd>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14L8 12zM5 5v14"/></svg></button>
+      <button data-act="next" aria-label="اسلاید بعدی" data-tip="اسلاید بعدی <kbd>→</kbd>" class="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l10-7zM19 5v14"/></svg></button>
+      <span id="count" dir="rtl"></span>
+    </div>
+    <div id="bar"></div>
+    <div class="ctl">
+      <button data-act="index" aria-label="فهرست اسلایدها" data-tip="فهرست اسلایدها <kbd>G</kbd>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+      <button data-act="notes" aria-label="یادداشت و زمان‌سنج" data-tip="یادداشت و زمان‌سنج <kbd>S</kbd>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg></button>
+      <button data-act="sound" aria-label="صدا" data-tip="صدا <kbd>A</kbd>" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button>
+      <button data-act="calm" aria-label="آرام کردن حرکت" data-tip="آرام کردن حرکت <kbd>M</kbd>" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0M3 19h18"/></svg></button>
+      <button data-act="full" aria-label="تمام‌صفحه" data-tip="تمام‌صفحه <kbd>F</kbd>" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+  </nav>
+</main>
+<div id="hint" role="status" hidden></div>
+<div id="index" role="dialog" aria-label="فهرست اسلایدها" hidden>
+  <button class="x" data-act="close">بستن</button>
+  <div class="wrap">
+    <div><h2>ارائه‌ی اصلی</h2><ul id="ix-main"></ul></div>
+    <div><h2>پشتیبان برای پرسش و پاسخ</h2><ul id="ix-app"></ul>
+      <p class="keys"><kbd>→</kbd> یا <kbd>Space</kbd> بعدی، <kbd>←</kbd> قبلی، <kbd>G</kbd> فهرست، <kbd>S</kbd> یادداشت و زمان‌سنج، <kbd>F</kbd> تمام‌صفحه، <kbd>M</kbd> آرام کردن حرکت، <kbd>A</kbd> صدا، <kbd>R</kbd> تکرار مسابقه‌ی Spark، عدد و <kbd>Enter</kbd> پرش به اسلاید. صحنه‌ها را می‌شود با ماوس چرخاند و بیشتر شکل‌ها با کلیک جواب می‌دهند.</p></div>
+  </div>
+</div>
+<script>/*JS*/</script>
+</body>
+</html>

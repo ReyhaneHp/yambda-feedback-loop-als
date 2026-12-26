@@ -1,0 +1,14 @@
+{
+  "name": "yambda-web3d-deck",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": {
+    "@fontsource/handjet": "^6.0.0",
+    "@fontsource/stix-two-text": "^6.0.0",
+    "@fontsource/vazirmatn": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "qrcode-generator": "^2.0.4",
+    "three": "^0.188.0"
+  }
+}
