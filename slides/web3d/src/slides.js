@@ -97,15 +97,14 @@ export const MAIN = [
       <p class="line">اثر چقدر از «نوع داده» است و چقدر فقط از «کمتر بودن داده»؟ مقایسه‌ی ${l('Organic')} با ${l('full_sub')} جواب می‌دهد.</p>`,
     notes: 'ممنون ریحانه؛ سلام مجدد. برای ساخت امتیاز هر جفت کاربر و آهنگ از لگاریتم تعداد پخش استفاده کردیم و به پخش‌های پیشنهادی وزن w دادیم. پنج سناریو ساختیم: Full با وزن ۱، dw_0.5 با وزن نیم، Organic با وزن صفر که فقط ۳۹ درصد جفت‌ها می‌ماند، کنترل هم‌حجم full_sub با حذف تصادفی برای جدا کردن اثر حجم از نوع داده، و Rerank روی خروجی Full.',
     notesHtml: `
-      <div class="nc now"><div class="nc-k go">شروع</div><p class="say-line">ممنون ریحانه، سلام مجدد. از اینجا من طراحی سناریوها، نتایج و بخش ${l('Spark')} رو توضیح می‌دم.</p></div>
-      <div class="nc now"><div class="nc-k">امتیازدهی و ۵ سناریو</div><ul>
-        <li>برای هر جفت user و آهنگ، از تعداد پخش‌ها <mark>${l('log')}</mark> گرفتیم تا تکرارهای خیلی زیاد وزن غیرعادی نگیرن، و به پخش‌های ${l('rec')} یه وزن <mark>${l('w')}</mark> دادیم.</li>
-        <li>با تغییر ${l('w')} این مدل‌ها رو ساختیم: <mark>${l('Full')}</mark> (${l('w = 1')}، کل دیتا)، <mark>${l('dw_0.5')}</mark> (وزن ${l('rec')} نصف)، و <mark>${l('Organic')}</mark> (${l('w = 0')}، فقط انتخابای خود کاربر — فقط <mark>۳۹٪</mark> جفت‌های train می‌مونه).</li>
-        <li>سناریوی پنجم هم <mark>${l('Rerank')}</mark> هست که بعد از train روی خروجی ${l('Full')} اعمال می‌شه.</li>
+      <div class="nc now"><div class="nc-k go">شروع</div><p class="say-line">ممنون ریحانه، سلام مجدد. من سناریوها، نتایج و بخش ${l('Spark')} رو می‌گم.</p></div>
+      <div class="nc now"><div class="nc-k">امتیاز و ۵ سناریو</div><ul>
+        <li>برای هر جفت user و آهنگ از تعداد پخش‌ها <mark>${l('log')}</mark> گرفتیم و به پخش‌های ${l('rec')} وزن <mark>${l('w')}</mark> دادیم.</li>
+        <li><mark>${l('Full')}</mark> (${l('w = 1')}، کل دیتا)، <mark>${l('dw_0.5')}</mark> (وزن ${l('rec')} نصف)، <mark>${l('Organic')}</mark> (${l('w = 0')}، فقط <mark>۳۹٪</mark> جفت‌ها می‌مونه)، و <mark>${l('Rerank')}</mark> که بعد از train روی خروجی ${l('Full')} اعمال می‌شه.</li>
       </ul></div>
       <div class="nc now"><div class="nc-k hit">چرا ${l('full_sub')} رو ساختیم؟<span class="cue">Space ← اسلاید ۹</span></div><ul>
-        <li>چون توی ${l('Organic')} بیش از ۶۰٪ دیتا حذف می‌شه، اگه مستقیم با ${l('Full')} مقایسه‌ش کنیم معلوم نیست تغییر bias از نوع دیتا بوده یا فقط کمتر شدن حجم.</li>
-        <li>پس کنترل <mark>${l('full_sub')}</mark> رو ساختیم: از ${l('Full')} به‌صورت random هم‌اندازه‌ی ${l('Organic')} دیتا نگه داشتیم تا اثر حجم و اثر نوع دیتا از هم جدا شه.</li>
+        <li>چون تو ${l('Organic')} بیش از ۶۰٪ دیتا حذف می‌شه، نمی‌شه فهمید تغییر bias از نوع دیتا بوده یا کم شدن حجم.</li>
+        <li>پس کنترل <mark>${l('full_sub')}</mark> رو ساختیم: از ${l('Full')} به‌صورت random هم‌اندازه‌ی ${l('Organic')} نگه داشتیم تا اثر حجم و نوع دیتا جدا شه.</li>
       </ul></div>`,
     deepHtml: `
       <p><b>چرا ${l('log1p')}؟</b> بیشترین تکرار یه آهنگ برای یه user تو دیتا <b>۴٬۲۶۲ بار</b> بوده؛ بدون log این outlierها کل ALS رو خراب می‌کنن. اون +۱ هم برای اینه که log(0) خطا نده.</p>
@@ -125,16 +124,14 @@ export const MAIN = [
     notes: 'نتیجه‌ی سوال دوم روی ۳۴۳۵ کاربر در حالت novel نشان داد حذف دیتای rec باعث شد PopLift به جای کاهش، +0.30 بیشتر شود. با کنترل full_sub دیدیم +0.20 (دو سوم) فقط اثر حجم دیتا است و فقط +0.10 مربوط به نوع دیتا بوده.',
     notesHtml: `
       <div class="nc" data-st="0"><div class="nc-k go">۱. نتیجه‌ی کل (${l('Organic − Full')})<span class="cue">Space ← +0.20</span></div><ul>
-        <li>اینجا تغییر <mark>${l('PopLift@10')}</mark> رو روی <mark>۳٬۴۳۵</mark> user توی حالت <mark>${l('novel')}</mark> می‌بینیم (فقط آهنگای جدیدی که user قبلاً نشنیده).</li>
-        <li>${l('PopLift')} محبوبیت پیشنهادا رو نسبت به history خود user می‌سنجه؛ پس هرچی کمتر باشه bias کمتره.</li>
-        <li>برخلاف فرضیه‌ی اول، وقتی ${l('rec')} رو حذف کردیم و فقط روی ${l('Organic')} مدل رو train کردیم، popularity bias کم نشد؛ <mark>+۰٫۳۰</mark> بیشتر شد.</li>
+        <li>اینجا تغییر <mark>${l('PopLift@10')}</mark> رو روی <mark>۳٬۴۳۵</mark> user توی حالت <mark>${l('novel')}</mark> می‌بینیم (پیشنهاد آهنگای جدید؛ کمتر بهتر).</li>
+        <li>برخلاف فرضیه‌ی اول، حذف ${l('rec')} و train فقط روی ${l('Organic')}، popularity bias رو کم نکرد؛ <mark>+۰٫۳۰</mark> بیشتر شد.</li>
       </ul></div>
       <div class="nc" data-st="1"><div class="nc-k">۲. اثر حجم (${l('full_sub − Full')})<span class="cue">Space ← +0.10</span></div><ul>
-        <li>با کنترل ${l('full_sub')} این عدد رو شکستیم: <mark>+۰٫۲۰</mark> (یعنی <mark>دو سوم / ۶۷٪</mark>) فقط به‌خاطر کم شدن حجم دیتا بوده.</li>
-        <li>وقتی دیتا کم می‌شه، ${l('ALS')} کمتر می‌تونه سلیقه‌ی دقیق هر user رو یاد بگیره و بیشتر می‌ره سمت آهنگای معروف.</li>
+        <li>با کنترل ${l('full_sub')} دیدیم <mark>+۰٫۲۰</mark> (<mark>دو سوم / ۶۷٪</mark>) فقط به‌خاطر کم شدن حجم دیتا بوده؛ با دیتای کمتر ${l('ALS')} بیشتر می‌ره سمت آهنگای معروف.</li>
       </ul></div>
       <div class="nc" data-st="2"><div class="nc-k hit">۳. اثر نوع دیتا (${l('Organic − full_sub')})<span class="cue">Space ← اسلاید ۱۰</span></div><ul>
-        <li>فقط <mark>+۰٫۱۰</mark> باقی‌مونده (یک‌سوم) مربوط به خود نوع دیتا بوده. پس صرفاً حذف کردن دیتای ${l('rec')} از train مشکل popularity bias رو حل نمی‌کنه.</li>
+        <li>فقط <mark>+۰٫۱۰</mark> (یک‌سوم) مربوط به نوع دیتا بوده؛ پس صرفاً حذف ${l('rec')} از train مشکل popularity bias رو حل نمی‌کنه.</li>
       </ul></div>`,
     deepHtml: `
       <p><b>چرا ۳٬۴۳۵ user (و نه کل ۳٬۵۶۳ نفر)؟</b> ۱۲۸ نفر هیچ سابقه‌ی ${l('organic')} نداشتن و fallback (${l('MostPop-org')}) گرفتن که یه جزء cold-start جداگانه‌ی <b>+۰٫۱۸</b> اضافه می‌کنه (روی کل کاربرا می‌شد +۰٫۴۹). برای مقایسه‌ی منصفانه‌ی خود ALS فقط کاربرای دارای factor رو گذاشتیم.</p>
@@ -155,19 +152,17 @@ export const MAIN = [
     notes: 'در سوال سوم به‌جای دست زدن به دیتای train یا retrain کردن مدل، از post-processing reranking با popularity penalty استفاده کردیم. با λ=1، PopLift از 1.66 به 1.09، head share از 61% به 49% و coverage حدود 30% بهتر شد بدون افت معنادار در NDCG؛ در λ=4 دقت افت می‌کند.',
     notesHtml: `
       <div class="nc" data-st="0"><div class="nc-k go">۱. ایده‌ی ${l('reranking')}<span class="cue">Space ← λ = 1</span></div><ul>
-        <li>به‌جای دست زدن به دیتای train یا retrain کردن مدل، از یه راه‌حل ساده‌تر استفاده کردیم: <mark>post-processing ${l('reranking')}</mark>.</li>
-        <li>مدل ${l('Full')} رو دست نمی‌زنیم؛ فقط موقع ساخت لیست نهایی، به محبوبیت هر آهنگ یه penalty لگاریتمی با ضریب <mark>${l('λ')}</mark> می‌دیم.</li>
-        <li>توی حالت پایه (${l('λ = 0')})، ${l('PopLift')} برابر <mark>۱٫۶۶</mark> هست و <mark>۶۱٪</mark> لیست از آهنگای head (خیلی معروف) میاد.</li>
+        <li>به‌جای retrain کردن مدل ${l('Full')}، از <mark>post-processing ${l('reranking')}</mark> استفاده کردیم: موقع ساخت لیست به محبوبیت هر آهنگ یه penalty لگاریتمی با ضریب <mark>${l('λ')}</mark> می‌دیم.</li>
+        <li>توی پایه (${l('λ = 0')}): ${l('PopLift')} برابر <mark>۱٫۶۶</mark> و ${l('head share')} برابر <mark>۶۱٪</mark> هست.</li>
       </ul></div>
       <div class="nc" data-st="1"><div class="nc-k hit">۲. نقطه‌ی بهینه (${l('λ = 1')})<span class="cue">Space ← λ = 2</span></div><ul>
-        <li>با <mark>${l('λ = 1')}</mark>، ${l('PopLift')} از <mark>۱٫۶۶ به ۱٫۰۹</mark> (یک‌سوم کمتر) میاد، ${l('head share')} از <mark>۶۱٪</mark> می‌شه <mark>۴۹٪</mark>، و ${l('coverage')} کاتالوگ <mark>+۳۰٪</mark> بیشتر می‌شه.</li>
-        <li>مهم‌تر اینکه روی نمودار ${l('NDCG@10')} <mark>هیچ افت معناداری نداریم</mark>.</li>
+        <li>با <mark>${l('λ = 1')}</mark>، ${l('PopLift')} می‌شه <mark>۱٫۰۹</mark> (یک‌سوم کمتر)، ${l('head share')} می‌شه <mark>۴۹٪</mark>، و ${l('coverage')} <mark>+۳۰٪</mark> بالا می‌ره — <mark>بدون افت معنادار تو ${l('NDCG@10')}</mark>.</li>
       </ul></div>
       <div class="nc" data-st="2"><div class="nc-k">۳. ${l('λ = 2')}<span class="cue">Space ← λ = 4</span></div><ul>
-        <li>حتی با <mark>${l('λ = 2')}</mark>، ${l('PopLift')} تا <mark>۰٫۵۳</mark> پایین میاد و توی حالت ${l('novel')} دقت هنوز حفظ شده.</li>
+        <li>با <mark>${l('λ = 2')}</mark> هم ${l('PopLift')} به <mark>۰٫۵۳</mark> می‌رسه و توی حالت ${l('novel')} دقت هنوز حفظه.</li>
       </ul></div>
       <div class="nc" data-st="3"><div class="nc-k">۴. over-correction در ${l('λ = 4')}<span class="cue">Space ← اسلاید ۱۱</span></div><ul>
-        <li>ولی توی <mark>${l('λ = 4')}</mark> دیگه زیاده‌روی می‌شه: ${l('PopLift')} منفی می‌شه (<mark>−۰٫۴۸</mark>) و دقت هم افت می‌کنه. پس ${l('λ = 1')} تا ${l('2')} تعادل خوبیه.</li>
+        <li>ولی تو <mark>${l('λ = 4')}</mark> زیاده‌روی می‌شه: ${l('PopLift')} منفی می‌شه (<mark>−۰٫۴۸</mark>) و دقت هم افت می‌کنه.</li>
       </ul></div>`,
     deepHtml: `
       <p><b>چرا با ${l('λ = 1')} دقت نیفتاد؟</b> ALS به آیتم‌های popular بیش‌ازحد score می‌ده و آیتم‌های مرتبطِ کمتر معروف توی رتبه‌های ۱۰۰ تا ۵۰۰ می‌مونن؛ یه penalty متعادل اینا رو میاره بالا. ΔNDCG برابر +۰٫۰۰۰۴ با CI شامل صفر [−۰٫۰۰۰۶ تا +۰٫۰۰۱۴] بوده.</p>
@@ -183,15 +178,13 @@ export const MAIN = [
       <p class="foot-l">ساخت ${l('Top-100')} برای ۹۲۰۸ کاربر، پخش با ۱۰ برابر سرعت واقعی <button class="txtb" data-replay>اجرای دوباره</button></p>`,
     notes: 'کل pipeline روی ۴۷.۸ میلیون event با PySpark روی لپ‌تاپ ۱۶ گیگ در ۵۸ دقیقه با ۱۲۲ گیگ shuffle و صفر spill اجرا شد. برای Top-100 با mapInPandas و NumPy و broadcast و argpartition زمان از 61.9s به 16.8s (3.7x سریع‌تر) رسید با خروجی یکسان.',
     notesHtml: `
-      <div class="nc now"><div class="nc-k go">۱. آمار کل pipeline در ${l('PySpark')}</div><ul>
-        <li>کل pipeline روی <mark>۴۷٫۸ میلیون</mark> event به‌طور کامل با <mark>${l('PySpark')}</mark> روی لپ‌تاپ ۱۶ گیگ اجرا شده.</li>
-        <li>کل اجرا حدود <mark>۵۸ دقیقه</mark> طول کشیده، در مجموع <mark>۱۲۲ گیگ ${l('shuffle')}</mark> داشتیم ولی هیچ <mark>${l('spill')}</mark>ی به دیسک نخوردیم (RAM کم نیاورده).</li>
-        <li>بیشترین زمان مال train کردن مدل‌های ${l('ALS')} بوده: با ${l('rank = 64')} حدود ۷۰ تا ۹۰ ثانیه، و با ${l('rank = 128')} حدود ۲۲۵ ثانیه.</li>
+      <div class="nc now"><div class="nc-k go">۱. کل pipeline در ${l('PySpark')}</div><ul>
+        <li>روی <mark>۴۷٫۸M</mark> event و لپ‌تاپ ۱۶ گیگ: کل اجرا <mark>۵۸ دقیقه</mark>، در مجموع <mark>۱۲۲ گیگ ${l('shuffle')}</mark> و <mark>صفر ${l('spill')}</mark> به دیسک.</li>
+        <li>بیشترین زمان مال train کردن ${l('ALS')} بوده: ${l('rank = 64')} حدود ۷۰–۹۰ ثانیه و ${l('rank = 128')} حدود ۲۲۵ ثانیه.</li>
       </ul></div>
       <div class="nc now"><div class="nc-k hit">۲. بهینه‌سازی ${l('Top-100')}<span class="cue">Space ← اسلاید ۱۲</span></div><ul>
-        <li>برای ساخت <mark>${l('Top-100')}</mark> برای کل <mark>۹٬۲۰۸</mark> user، تابع داخلی Spark (${l('recommendForUserSubset')}) حدود <mark>۶۱٫۹ ثانیه</mark> طول می‌کشید.</li>
-        <li>به‌جاش با <mark>${l('mapInPandas + NumPy')}</mark> پیاده‌ش کردیم: item factorها رو <mark>${l('broadcast')}</mark> کردیم و به‌جای sort کامل ۶۲۸ هزار آهنگ، با <mark>${l('argpartition')}</mark> فقط ۱۰۰ تای برتر رو جدا کردیم.</li>
-        <li>خروجی با تابع داخلی Spark دقیقاً یکسانه ولی زمان شد <mark>۱۶٫۸ ثانیه</mark> — یعنی <mark>۳٫۷ برابر سریع‌تر</mark>.</li>
+        <li>تابع داخلی Spark (${l('recommendForUserSubset')}) برای ۹٬۲۰۸ user حدود <mark>۶۱٫۹ ثانیه</mark> طول می‌کشید.</li>
+        <li>با <mark>${l('mapInPandas + NumPy')}</mark> پیاده‌ش کردیم: item factorها رو <mark>${l('broadcast')}</mark> و با <mark>${l('argpartition')}</mark> فقط ۱۰۰ تای برتر رو جدا کردیم ← خروجی یکسان ولی <mark>۱۶٫۸ ثانیه</mark> (<mark>۳٫۷× سریع‌تر</mark>).</li>
       </ul></div>`,
     deepHtml: `
       <p><b>${l('shuffle')} و ${l('spill')} یعنی چی؟</b> shuffle جابه‌جایی ردیف‌های هم‌کلید بین partitionها تو ${l('groupBy')}/${l('join')}/تکرارهای ALS هست (مستقیم از ${l('spark.eventLog')} خونده شده). spill وقتی رخ می‌ده که RAM پر شه و Spark بریزه رو دیسک.</p>
@@ -211,12 +204,12 @@ export const MAIN = [
     notes: 'سه نتیجه‌ی اصلی: در RQ1 مصرف rec به‌تنهایی متمرکزتر نبود و 87% اختلاف از ترکیب کاربران بود. در RQ2 حذف rec باعث +0.30 افزایش bias شد که دو سومش اثر حجم بود. در RQ3 reranking با λ=1 تونست PopLift رو از 1.66 به 1.09 بیاره و coverage رو 30% بالا ببره بدون افت دقت. کارهای آینده: 500M، BPR، IPS و مقاله.',
     notesHtml: `
       <div class="nc now"><div class="nc-k go">سه نتیجه‌ی اصلی</div><ul>
-        <li>توی <mark>${l('RQ1')}</mark>: مصرف ${l('rec')} به‌تنهایی متمرکزتر نبود؛ <mark>۸۷٪</mark> اختلاف از ترکیب متفاوت کاربرا میاد.</li>
-        <li>توی <mark>${l('RQ2')}</mark>: حذف دیتای ${l('rec')} نه‌تنها popularity bias رو کم نکرد بلکه <mark>+۰٫۳۰</mark> بیشترش کرد، که دو سومش فقط اثر کم شدن حجم دیتا بود.</li>
-        <li>توی <mark>${l('RQ3')}</mark>: یه reranking ساده با <mark>${l('λ = 1')}</mark> تونست ${l('PopLift')} رو از <mark>۱٫۶۶ به ۱٫۰۹</mark> بیاره و ${l('coverage')} رو <mark>+۳۰٪</mark> بالا ببره، بدون افت معنادار تو دقت.</li>
+        <li><mark>${l('RQ1')}</mark>: مصرف ${l('rec')} به‌تنهایی متمرکزتر نبود؛ <mark>۸۷٪</mark> اختلاف از ترکیب کاربرا میاد.</li>
+        <li><mark>${l('RQ2')}</mark>: حذف ${l('rec')} bias رو <mark>+۰٫۳۰</mark> بالا برد که دو سومش فقط اثر کم شدن حجم بود.</li>
+        <li><mark>${l('RQ3')}</mark>: reranking با <mark>${l('λ = 1')}</mark>، ${l('PopLift')} رو از <mark>۱٫۶۶ به ۱٫۰۹</mark> آورد و ${l('coverage')} رو <mark>+۳۰٪</mark> بالا برد، بدون افت دقت.</li>
       </ul></div>
       <div class="nc now"><div class="nc-k">ادامه‌ی کار<span class="cue">Space ← اسلاید ۱۳</span></div><ul>
-        <li>برای ادامه‌ی کار و تبدیلش به مقاله هم می‌شه روی دیتاست بزرگ‌تر (${l('500M')}) تست کرد، مدل‌های دیگه مثل ${l('BPR')} و روش‌های causal مثل ${l('IPS')} رو مقایسه کرد.</li>
+        <li>تست روی دیتاست بزرگ‌تر (${l('500M')})، مدل‌های دیگه مثل ${l('BPR')}، روش‌های causal مثل ${l('IPS')} و تبدیل به مقاله.</li>
       </ul></div>`,
     deepHtml: `
       <p><b>${l('BPR')} چیه؟</b> (Bayesian Personalized Ranking) — به‌جای پیش‌بینی ۰ و ۱ مثل ALS، مستقیم pairwise ranking یاد می‌گیره (آهنگ شنیده‌شده باید score بالاتری از نشنیده بگیره).</p>
