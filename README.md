@@ -23,6 +23,7 @@
 [**Key findings**](#-key-findings) ·
 [**Method**](#-method-at-a-glance) ·
 [**Results**](#-results) ·
+[**3D Presentation**](#-interactive-3d-presentation--slides) ·
 [**Run it**](#-reproduce) ·
 [**فارسی**](#-خلاصه-به-فارسی)
 
@@ -164,14 +165,33 @@ Raising ALS's `alpha` is a second lever: H4 (α = 10) keeps almost the same NDCG
 
 Our distributed top-K broadcasts float32 item factors and ranks with `argpartition` inside `mapInPandas` – **3.7× faster** than the built-in call, with identical output.
 
+## 🎬 Interactive 3D Presentation & Slides
+
+Built as a **single self-contained offline HTML + Three.js deck** (zero CDN, zero server — download and open directly in Chrome or Edge), paired with an editable Persian PowerPoint and a 13-page PDF backup.
+
+<p align="center">
+  <img src="figures/web3d_cover.png" width="84%" alt="Interactive 3D Presentation Cover — Yambda-50M PySpark ALS">
+</p>
+<p align="center">
+  <img src="figures/web3d_loop.png" width="46%" alt="3D Feedback Loop Visualization">
+  &nbsp;
+  <img src="figures/web3d_rerank.png" width="46%" alt="Interactive λ Popularity-Penalty Reranking Frontier">
+</p>
+
+| Deliverable | Format | What's inside |
+|---|---|---|
+| 🌐 **[Interactive 3D Web Deck](slides/web3d/Yambda_3D_Presentation.html)** | Single offline `.html` (1.1 MB) | 13 main slides + 18 Q&A appendix slides (`G`), live `λ` / angle / NDCG controls, calm screen-share mode (`M`), built-in teleprompter (`S`) + Q&A drawer (`D`). Source in [`slides/web3d/`](slides/web3d/README.md). |
+| 📊 **[Final PowerPoint Deck](slides/Yambda_Final_Presentation_FA.pptx)** | Editable `.pptx` (Persian RTL) | 13 active slides + 22 hidden Q&A backup slides (35 total), conversational speaker notes. |
+| 📄 **[Active-Only PDF Backup](slides/Yambda_Final_Presentation_FA.pdf)** | 13-page `.pdf` | Instant preview directly in GitHub or upload-ready for online classes. |
+
 ## 🗂️ Repository layout
 
 ```text
 src/fbloop/        16-module package: ingest, split, ALS, metrics, rerank, reporting …
 scripts/           01_ingest → 09_topk_timing  (run in order)
 results/           metrics.csv · SUMMARY.md · tables/ · runs.jsonl · checks.jsonl
-figures/           all plots used above
-slides/            presentation deck + PDF + builder (16 slides)
+figures/           all analysis plots + 3D presentation previews
+slides/            interactive 3D HTML deck (web3d/) · final Persian PPTX & 13-page PDF
 docs/              ARCHITECTURE · REVIEW_1/2 · IMPLEMENTATION_NOTES · CHANGES_v2
                    explainer/ (29-page Persian guide) · proposal/ (Persian proposal)
 data/              data/README.md (download + license); raw data is git-ignored
@@ -232,8 +252,8 @@ One test day only · no impression logs (we see consumption, not exposure, so fi
 
 ## 📚 Learn more
 
+- 🎬 **[Interactive 3D Web Presentation](slides/web3d/Yambda_3D_Presentation.html)** ([source & controls](slides/web3d/README.md)) · **[Final PowerPoint](slides/Yambda_Final_Presentation_FA.pptx)** · **[13-page PDF](slides/Yambda_Final_Presentation_FA.pdf)**
 - 📘 **[Complete Persian guide (Word)](docs/explainer/Yambda_Project_Guide_FA.docx)** · [PDF](docs/explainer/Yambda_Project_Guide_FA.pdf) – the whole project from first principles, 29 pages.
-- 🎤 **[Presentation deck](slides/slides.pptx)** · [PDF backup](slides/slides-backup.pdf) – 16 slides, Persian/English.
 - 📝 **[Persian proposal](docs/proposal/Yambda_Project_Proposal_FA.docx)** – one-page proposal: problem, research questions and hypotheses, data, method, technology ([PDF](docs/proposal/Yambda_Project_Proposal_FA.pdf)).
 - 🏗️ [Architecture](docs/ARCHITECTURE.md) · [Implementation notes](docs/IMPLEMENTATION_NOTES.md) · [Docs index](docs/README.md)
 - 🗃️ Dataset: [yandex/yambda](https://huggingface.co/datasets/yandex/yambda) · Paper: Ploshkin et al., *Yambda-5B*, [arXiv:2505.22238](https://arxiv.org/abs/2505.22238)
@@ -247,10 +267,10 @@ One test day only · no impression logs (we see consumption, not exposure, so fi
 
 - **RQ1:** مصرف پیشنهادمحور از مصرف organic پرطرفدارتر نیست؛ ۸۷٪ تفاوت کوچک موجود فقط از ترکیب کاربران می‌آید.
 - **RQ2:** آموزش روی داده‌ی organic سوگیری را بیشتر می‌کند (+۰٫۳۰)، اما دو سوم آن صرفاً اثر کمتر شدن حجم داده است. در عوض مدل organic آهنگ‌هایی را که کاربر خودش پیدا می‌کند ۳۵٪ بهتر پیش‌بینی می‌کند.
-- **RQ3:** بازرتبه‌بندی ساده با جریمه‌ی محبوبیت، سوگیری را از ۱٫۶۶ به ۱٫۰۹ می‌رساند بدون افت معنادار دقت.
-- **کلان‌داده:** کل خط لوله روی یک لپ‌تاپ ۱۶ گیگابایتی در ۵۸ دقیقه اجرا می‌شود.
+- **RQ3:** بازرتبه‌بندی ساده با جریمه‌ی محبوبیت (`λ = 1`)، سوگیری را از ۱٫۶۶ به ۱٫۰۹ می‌رساند و پوشش کاتالوگ را ۳۰٪ بیشتر می‌کند، بدون افت معنادار دقت.
+- **کلان‌داده:** کل خط لوله روی یک لپ‌تاپ ۱۶ گیگابایتی در ۵۸ دقیقه با صفر spill اجرا می‌شود و top-100 با `mapInPandas` + `NumPy` ۳٫۷ برابر سریع‌تر از تابع داخلی Spark است.
 
-راهنمای کامل فارسی از صفر تا صد: [`docs/explainer/Yambda_Project_Guide_FA.docx`](docs/explainer/Yambda_Project_Guide_FA.docx)
+🎬 ارائه‌ی تعاملی سه‌بعدی: [`slides/web3d/Yambda_3D_Presentation.html`](slides/web3d/Yambda_3D_Presentation.html) · اسلاید PDF: [`slides/Yambda_Final_Presentation_FA.pdf`](slides/Yambda_Final_Presentation_FA.pdf) · راهنمای کامل فارسی: [`docs/explainer/Yambda_Project_Guide_FA.docx`](docs/explainer/Yambda_Project_Guide_FA.docx)
 
 </div>
 
