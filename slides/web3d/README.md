@@ -11,7 +11,8 @@ The bar at the bottom has buttons for previous, next, index, notes, sound, calm 
 |---|---|
 | `→` `Space` `PageDown` | next slide or step |
 | `←` `PageUp` | previous |
-| `S` | presenter window: notes, timer, next slide |
+| `S` | presenter window: compact teleprompter notes, 5m/10m timer, font size (`+`/`-`), compact mode |
+| `D` | toggle per-slide deep-dive & Q&A drawer inside the presenter window (slides 8–13) |
 | `G` | index, including the backup slides |
 | `F` | full screen |
 | number + `Enter` | jump to a slide |

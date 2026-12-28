@@ -138,30 +138,92 @@ function setLam(i, first) {
 }
 
 // ---------------------------------------------------------------- presenter window
+const pvStore = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
 const presenter = {
-  w: null, t0: null,
+  w: null, t0: null, mode: '10m', fs: 19, mini: false,
   open() {
     if (this.w && !this.w.closed) { this.w.focus(); return; }
-    this.w = open('', 'yambda-presenter', 'width=980,height=720');
+    this.w = open('', 'yambda-presenter', 'width=460,height=680,resizable=yes,scrollbars=yes');
     if (!this.w) { alert('مرورگر پنجره‌ی ارائه‌دهنده را بست. اجازه‌ی pop-up بدهید و دوباره S را بزنید.'); return; }
+    this.fs = clamp(+(pvStore('yambda-pv-fs') || 19), 13, 30);
+    this.mini = pvStore('yambda-pv-mini') === '1';
     const css = $('style').textContent, d = this.w.document;
-    d.open(); d.write(`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>نمای ارائه‌دهنده</title><style>${css}</style></head><body class="pv">
-      <header><b id="who"></b><span id="n"></span><button id="rst">شروع دوباره‌ی زمان</button><time id="clk" dir="ltr">0:00</time></header>
-      <h1 id="t"></h1><p id="notes"></p><p id="tip"></p><footer><button id="pr">قبلی</button><button id="nx">بعدی</button><span id="up"></span></footer></body></html>`); d.close();
-    d.getElementById('nx').onclick = next; d.getElementById('pr').onclick = prev; d.getElementById('rst').onclick = () => { this.t0 = Date.now(); this.tick(); };
-    d.addEventListener('keydown', onKey);
-    this.t0 ||= Date.now(); clearInterval(this.iv); this.iv = setInterval(() => this.tick(), 500); this.sync(); this.tick();
+    d.open(); d.write(`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نوت ارائه</title><style>${css}</style></head><body class="pv${this.mini ? ' mini' : ''}" style="--pv-fs:${this.fs}px">
+      <header>
+        <div class="pv-meta"><b id="who"></b><span id="n"></span><span id="bud" class="pv-bud" hidden></span></div>
+        <div class="pv-tools">
+          <button id="m5" class="pv-btn" title="شروع کرنومتر ۵ دقیقه‌ای برای نوبت خودت">شروع ۵د</button>
+          <button id="rst" class="pv-btn" title="شروع دوباره‌ی کرنومتر ۱۰ دقیقه‌ای کل">۱۰د</button>
+          <button id="fdec" class="pv-btn" aria-label="کوچک‌تر کردن متن">A−</button>
+          <button id="finc" class="pv-btn" aria-label="بزرگ‌تر کردن متن">A+</button>
+          <button id="tog" class="pv-btn" aria-pressed="${this.mini}" title="حالت فشرده برای پنجره‌ی کوچک">فشرده</button>
+          <button id="qa" class="pv-btn" title="باز و بسته کردن بخش عمیق و Q&A این اسلاید (کلید D)">عمق D</button>
+          <time id="clk" dir="ltr">0:00</time>
+        </div>
+      </header>
+      <div class="pv-body"><h1 id="t"></h1><div id="notes"></div><details id="deep" class="deep" hidden><summary>عمق بیشتر و جواب اگه استاد از این اسلاید پرسید (کلید D)</summary><div id="deep-in" class="deep-in"></div></details><p id="tip"></p></div>
+      <footer><button id="pr">قبلی</button><button id="nx">بعدی (Space)</button><span id="up"></span></footer>
+    </body></html>`); d.close();
+    const setFs = (delta) => { this.fs = clamp(this.fs + delta, 13, 30); d.body.style.setProperty('--pv-fs', `${this.fs}px`); pvStore('yambda-pv-fs', String(this.fs)); };
+    const setMode = (m) => { this.mode = m; this.t0 = Date.now(); d.getElementById('m5').setAttribute('aria-pressed', m === '5m'); d.getElementById('rst').setAttribute('aria-pressed', m === '10m'); this.tick(); };
+    const toggleDeep = () => { const el = d.getElementById('deep'); if (!el || el.hidden) return; el.open = !el.open; d.getElementById('qa').setAttribute('aria-pressed', el.open); if (el.open) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+    const bind = (id, fn) => { d.getElementById(id).onclick = (e) => { fn(); if (e.detail) e.currentTarget.blur(); }; };
+    bind('nx', next); bind('pr', prev);
+    bind('m5', () => setMode('5m'));
+    bind('rst', () => setMode('10m'));
+    bind('fdec', () => setFs(-1.5));
+    bind('finc', () => setFs(1.5));
+    bind('tog', () => { this.mini = !this.mini; d.body.classList.toggle('mini', this.mini); d.getElementById('tog').setAttribute('aria-pressed', this.mini); pvStore('yambda-pv-mini', this.mini ? '1' : '0'); });
+    bind('qa', toggleDeep);
+    d.getElementById('deep').addEventListener('toggle', (e) => { d.getElementById('qa').setAttribute('aria-pressed', e.target.open); d.activeElement?.blur?.(); });
+    d.addEventListener('keydown', (e) => {
+      if (e.key === '+' || e.key === '=') { setFs(1.5); e.preventDefault(); return; }
+      if (e.key === '-' || e.key === '_') { setFs(-1.5); e.preventDefault(); return; }
+      if (e.code === 'KeyD') { toggleDeep(); e.preventDefault(); return; }
+      onKey(e);
+    });
+    this.t0 ||= Date.now(); d.getElementById('rst').setAttribute('aria-pressed', this.mode === '10m'); d.getElementById('m5').setAttribute('aria-pressed', this.mode === '5m');
+    clearInterval(this.iv); this.iv = setInterval(() => this.tick(), 500); this.sync(); this.tick();
   },
   tick() {
     if (!this.w || this.w.closed) { clearInterval(this.iv); return; }
     const s = Math.floor((Date.now() - this.t0) / 1000), c = this.w.document.getElementById('clk');
-    c.textContent = `${(s / 60) | 0}:${String(s % 60).padStart(2, '0')}`; c.className = s > 600 ? 'over' : s > 300 ? 'half' : '';
+    c.textContent = `${(s / 60) | 0}:${String(s % 60).padStart(2, '0')}`;
+    c.className = this.mode === '5m' ? (s >= 300 ? 'over' : s >= 270 ? 'warn' : '') : (s >= 600 ? 'over' : s >= 300 ? 'half' : s >= 270 ? 'warn' : '');
   },
   sync() {
     if (!this.w || this.w.closed) return;
-    const s = ALL[cur], g = (i) => this.w.document.getElementById(i), nx = cur !== NM - 1 && ALL[cur + 1];
-    g('who').textContent = s.who; g('n').textContent = `اسلاید ${label(cur)}${s.steps ? `، مرحله‌ی ${fa(step + 1)} از ${fa(s.steps + 1)}` : ''}`;
-    g('t').textContent = s.title; g('notes').textContent = s.notes; g('tip').textContent = s.tip || '';
+    const d = this.w.document, s = ALL[cur], g = (i) => d.getElementById(i), nx = cur !== NM - 1 && ALL[cur + 1];
+    const who = g('who'); who.textContent = s.who; who.className = s.who === 'ریحانه' ? 'rey' : '';
+    g('n').textContent = `اسلاید ${label(cur)}${s.steps ? ` (${fa(step + 1)}/${fa(s.steps + 1)})` : ''}`;
+    const bud = g('bud'); bud.hidden = !s.budget; bud.textContent = s.budget || '';
+    g('t').textContent = s.title;
+    const box = g('notes');
+    if (s.notesHtml) {
+      box.innerHTML = s.notesHtml;
+      const chunks = [...box.querySelectorAll('[data-st]')];
+      let activeEl = null;
+      chunks.forEach((el) => {
+        const st = +el.dataset.st;
+        el.classList.toggle('now', st === step);
+        el.classList.toggle('past', st < step);
+        el.classList.toggle('soon', st > step);
+        if (st === step) activeEl = el;
+      });
+      if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      else d.querySelector('.pv-body').scrollTop = 0;
+    } else {
+      box.innerHTML = `<p class="nc now"></p>`;
+      box.firstChild.textContent = s.notes;
+      d.querySelector('.pv-body').scrollTop = 0;
+    }
+    const deepEl = g('deep'), deepIn = g('deep-in'), qaBtn = g('qa');
+    if (s.deepHtml) {
+      deepIn.innerHTML = s.deepHtml; deepEl.hidden = false; deepEl.open = false; qaBtn.hidden = false; qaBtn.setAttribute('aria-pressed', 'false');
+    } else {
+      deepIn.innerHTML = ''; deepEl.hidden = true; deepEl.open = false; qaBtn.hidden = true;
+    }
+    g('tip').textContent = s.tip || '';
     g('up').textContent = step < (s.steps || 0) ? 'بعدی: مرحله‌ی بعد همین اسلاید' : nx ? `بعدی: ${nx.title}` : 'پایان';
   },
 };
