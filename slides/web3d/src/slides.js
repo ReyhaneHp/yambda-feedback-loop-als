@@ -184,13 +184,13 @@ export const MAIN = [
     notes: 'نتیجه‌ی سؤال دوم روی ۳٬۴۳۵ user توی حالت novel (پیشنهاد آهنگای جدید): برعکس انتظارمون، پاک کردن دیتای rec و train فقط روی Organic، سوگیری رو کم نکرد و +۰٫۳۰ بیشترش کرد. با کنترل full_sub دیدیم دو سومش (+۰٫۲۰) فقط مال کم شدن حجم دیتا بوده و فقط یک‌سوم (+۰٫۱۰) مال نوع دیتا.',
     notesHtml: `
       <div class="nc" data-st="0"><div class="nc-k go">۱. نتیجه‌ی کل (${l('Organic − Full')})<span class="cue">Space ← +0.20</span></div><ul>
-        <li>اینجا تغییر <mark>${l('PopLift@10')}</mark> رو روی <mark>۳٬۴۳۵</mark> کاربر در حالت <mark>${l('novel')}</mark> (پیشنهاد آهنگای جدید؛ کمتر بهتر) می‌بینیم. برعکس انتظارمون، پاک کردن ${l('rec')} سوگیری رو کم نکرد و <mark>+۰٫۳۰</mark> بیشترش کرد.</li>
+        <li>اینجا تغییر <mark>${l('PopLift@10')}</mark> رو روی <mark>۳٬۴۳۵</mark> کاربر در حالت <mark>${l('novel')}</mark>، یعنی پیشنهاد آهنگای جدید که عدد کمتر بهتره، می‌بینیم. برعکس انتظارمون، پاک کردن ${l('rec')} سوگیری رو کم نکرد و <mark>+۰٫۳۰</mark> بیشترش کرد.</li>
       </ul></div>
       <div class="nc" data-st="1"><div class="nc-k">۲. اثر حجم (${l('full_sub − Full')})<span class="cue">Space ← +0.10</span></div><ul>
-        <li>با کنترل ${l('full_sub')} دیدیم <mark>+۰٫۲۰</mark> یعنی <mark>دو سوم (۶۷٪)</mark> این افزایش فقط به‌خاطر کم شدن حجم دیتا بوده؛ با دیتای کمتر ${l('ALS')} بیشتر می‌ره سمت آهنگای معروف.</li>
+        <li>با کنترل ${l('full_sub')} دیدیم <mark>+۰٫۲۰</mark>، یعنی <mark>دو سوم</mark> این افزایش، فقط به‌خاطر کم شدن حجم دیتا بوده؛ با دیتای کمتر ${l('ALS')} بیشتر می‌ره سمت آهنگای معروف.</li>
       </ul></div>
       <div class="nc" data-st="2"><div class="nc-k hit">۳. اثر نوع دیتا (${l('Organic − full_sub')})<span class="cue">Space ← اسلاید ۱۰</span></div><ul>
-        <li>فقط <mark>+۰٫۱۰</mark> (یک‌سوم) مربوط به نوع دیتا بوده؛ پس صرفاً حذف ${l('rec')} از آموزش مشکل سوگیری رو حل نمی‌کنه.</li>
+        <li>فقط <mark>+۰٫۱۰</mark>، یعنی یک‌سوم، مربوط به نوع دیتا بوده؛ پس صرفاً حذف ${l('rec')} از آموزش مشکل سوگیری رو حل نمی‌کنه.</li>
       </ul></div>`,
     deepHtml: `
       <p><b>حالت ${l('novel')} و ${l('repeat')} چیه؟</b> تو پروتکل رسمی (${l('repeat')}) آهنگای قبلاً شنیده‌شده هم مجازن، ولی چون <b>۶۶٪</b> شنیده‌های روز بعد تکراری‌ان، یه روش ساده‌ی ${l('Recency')} (۱۰۰ آهنگ آخر) <b>۳٫۸×</b> از ALS بهتر می‌شه (۰٫۱۴۷ در برابر ۰٫۰۳۹ — پ۱۲). پس برای تست discovery و popularity bias، آهنگای دیده‌شده رو فیلتر می‌کنیم (${l('novel')} / حالت کشف).</p>
@@ -212,16 +212,16 @@ export const MAIN = [
     notes: 'در سوال سوم به‌جای دست زدن به دیتای train یا retrain کردن مدل، از post-processing reranking با popularity penalty استفاده کردیم. با λ=1، PopLift از 1.66 به 1.09، head share از 61% به 49% و coverage حدود 30% بهتر شد بدون افت معنادار در NDCG؛ در λ=4 دقت افت می‌کند.',
     notesHtml: `
       <div class="nc" data-st="0"><div class="nc-k go">۱. ایده‌ی ${l('reranking')}<span class="cue">Space ← λ = 1</span></div><ul>
-        <li>به‌جای دوباره ${l('retrain')} کردن مدل، از <mark>post-processing ${l('reranking')}</mark> استفاده کردیم: موقع چیدن لیست نهایی به محبوبیت هر آهنگ یه ${l('penalty')} لگاریتمی با ضریب <mark>${l('λ')}</mark> می‌دیم. در پایه (${l('λ = 0')})، ${l('PopLift')} برابر <mark>۱٫۶۶</mark> و ${l('head share')} برابر <mark>۶۱٪</mark> هست.</li>
+        <li>به‌جای دوباره ${l('retrain')} کردن مدل، از <mark>post-processing ${l('reranking')}</mark> استفاده کردیم: موقع چیدن لیست نهایی به محبوبیت هر آهنگ یه ${l('penalty')} لگاریتمی با ضریب <mark>${l('λ')}</mark> می‌دیم. در حالت پایه یعنی ${l('λ = 0')}، ${l('PopLift')} برابر <mark>۱٫۶۶</mark> و ${l('head share')} برابر <mark>۶۱٪</mark> هست.</li>
       </ul></div>
       <div class="nc" data-st="1"><div class="nc-k hit">۲. نقطه‌ی بهینه (${l('λ = 1')})<span class="cue">Space ← λ = 2</span></div><ul>
-        <li>با <mark>${l('λ = 1')}</mark>، ${l('PopLift')} یک‌سوم کم می‌شه (<mark>۱٫۰۹</mark>)، سهم آهنگای معروف می‌شه <mark>۴۹٪</mark> و تنوع (${l('coverage')}) <mark>+۳۰٪</mark> بالا می‌ره — <mark>بدون افت معنادار تو ${l('NDCG@10')}</mark>.</li>
+        <li>با <mark>${l('λ = 1')}</mark>، ${l('PopLift')} یک‌سوم کم می‌شه و میاد روی <mark>۱٫۰۹</mark>، سهم آهنگای معروف می‌شه <mark>۴۹٪</mark> و تنوع کاتالوگ <mark>۳۰٪</mark> بالا می‌ره، <mark>بدون افت معنادار تو ${l('NDCG@10')}</mark>.</li>
       </ul></div>
       <div class="nc" data-st="2"><div class="nc-k">۳. ${l('λ = 2')}<span class="cue">Space ← λ = 4</span></div><ul>
         <li>توی <mark>${l('λ = 2')}</mark> سوگیری می‌رسه به <mark>۰٫۵۳</mark> و تو آهنگای جدید دقت حفظه، ولی تو آهنگای تکراری یه‌کم افت می‌بینیم.</li>
       </ul></div>
       <div class="nc" data-st="3"><div class="nc-k">۴. زیاده‌روی در ${l('λ = 4')}<span class="cue">Space ← اسلاید ۱۱</span></div><ul>
-        <li>توی <mark>${l('λ = 4')}</mark> زیاده‌روی می‌شه: ${l('PopLift')} منفی می‌شه (<mark>−۰٫۴۸</mark>) و دقت هم افت می‌کنه؛ پس ${l('λ = 1')} نقطه‌ی امن ماست.</li>
+        <li>توی <mark>${l('λ = 4')}</mark> زیاده‌روی می‌شه: ${l('PopLift')} منفی می‌شه و میاد روی <mark>−۰٫۴۸</mark> و دقت هم افت می‌کنه؛ پس ${l('λ = 1')} نقطه‌ی امن ماست.</li>
       </ul></div>`,
     deepHtml: `
       <p><b>چرا با ${l('λ = 1')} دقت نیفتاد؟</b> ALS به آیتم‌های popular بیش‌ازحد score می‌ده و آیتم‌های مرتبطِ کمتر معروف توی رتبه‌های ۱۰۰ تا ۵۰۰ می‌مونن؛ یه penalty متعادل اینا رو میاره بالا. ΔNDCG برابر +۰٫۰۰۰۴ با CI شامل صفر [−۰٫۰۰۰۶ تا +۰٫۰۰۱۴] بوده.</p>
@@ -238,10 +238,10 @@ export const MAIN = [
     notes: 'کل pipeline روی ۴۷.۸ میلیون event با PySpark روی لپ‌تاپ ۱۶ گیگ در ۵۸ دقیقه با ۱۲۲ گیگ shuffle و صفر spill اجرا شد. برای Top-100 با mapInPandas و NumPy و broadcast و argpartition زمان از 61.9s به 16.8s (3.7x سریع‌تر) رسید با خروجی یکسان.',
     notesHtml: `
       <div class="nc now"><div class="nc-k go">۱. کل پایپ‌لاین در ${l('PySpark')}</div><ul>
-        <li>کل پایپ‌لاین روی <mark>۴۷٫۸ میلیون رویداد</mark> و لپ‌تاپ ۱۶ گیگ حدود <mark>۵۸ دقیقه</mark> طول کشید؛ با <mark>۱۲۲ گیگ ${l('shuffle')}</mark> و <mark>صفر ${l('spill')}</mark> به دیسک. آموزش ${l('ALS')} با ${l('rank = 64')} حدود ۷۰–۹۰ ثانیه و با ${l('rank = 128')} حدود ۲۲۵ ثانیه بود.</li>
+        <li>کل پایپ‌لاین روی <mark>۴۷٫۸ میلیون رویداد</mark> و لپ‌تاپ ۱۶ گیگ حدود <mark>۵۸ دقیقه</mark> طول کشید؛ با <mark>۱۲۲ گیگ ${l('shuffle')}</mark> و <mark>صفر ${l('spill')}</mark> به دیسک. آموزش ${l('ALS')} با ${l('rank = 64')} حدود ۷۰ تا ۹۰ ثانیه و با ${l('rank = 128')} حدود ۲۲۵ ثانیه بود.</li>
       </ul></div>
       <div class="nc now"><div class="nc-k hit">۲. بهینه‌سازی ${l('Top-100')}<span class="cue">Space ← اسلاید ۱۲</span></div><ul>
-        <li>ساخت ۱۰۰ پیشنهاد برتر با تابع داخلی Spark حدود <mark>۶۱٫۹ ثانیه</mark> طول می‌کشید. ما با <mark>${l('mapInPandas + NumPy')}</mark> بردار آهنگ‌ها رو <mark>${l('broadcast')}</mark> و با <mark>${l('argpartition')}</mark> فقط ۱۰۰ تای برتر رو جدا کردیم؛ خروجی یکسان شد ولی زمانش رسید به <mark>۱۶٫۸ ثانیه</mark> (<mark>۳٫۷× سریع‌تر</mark>).</li>
+        <li>ساخت ۱۰۰ پیشنهاد برتر با تابع داخلی Spark حدود <mark>۶۱٫۹ ثانیه</mark> طول می‌کشید. ما با <mark>${l('mapInPandas')} و ${l('NumPy')}</mark> بردار آهنگ‌ها رو <mark>${l('broadcast')}</mark> کردیم و با <mark>${l('argpartition')}</mark> فقط ۱۰۰ تای برتر رو جدا کردیم؛ خروجی یکسان شد ولی زمانش رسید به <mark>۱۶٫۸ ثانیه</mark>، یعنی <mark>۳٫۷ برابر سریع‌تر</mark>.</li>
       </ul></div>`,
     deepHtml: `
       <p><b>${l('shuffle')} و ${l('spill')} یعنی چی؟</b> shuffle جابه‌جایی ردیف‌های هم‌کلید بین partitionها تو ${l('groupBy')}/${l('join')}/تکرارهای ALS هست (مستقیم از ${l('spark.eventLog')} خونده شده). spill وقتی رخ می‌ده که RAM پر شه و Spark بریزه رو دیسک.</p>
@@ -263,7 +263,7 @@ export const MAIN = [
       <div class="nc now"><div class="nc-k go">سه نتیجه‌ی اصلی</div><ul>
         <li>در جمع‌بندی سه پیام داریم: اول توی <mark>${l('RQ1')}</mark>، آهنگای پیشنهادی لزوماً از انتخابای خودِ کاربرا معروف‌تر نبودن و <mark>۸۷٪</mark> اختلاف از ترکیب کاربرا میومد.</li>
         <li>دوم توی <mark>${l('RQ2')}</mark>، پاک کردن ${l('rec')} سوگیری رو <mark>+۰٫۳۰</mark> بیشتر کرد که <mark>دو سومش</mark> فقط مال کم شدن حجم دیتا بود.</li>
-        <li>سوم توی <mark>${l('RQ3')}</mark>، یه ${l('reranking')} ساده با <mark>${l('λ = 1')}</mark>، ${l('PopLift')} رو از <mark>۱٫۶۶ به ۱٫۰۹</mark> آورد و تنوع (${l('coverage')}) رو <mark>+۳۰٪</mark> بالا برد، بدون افت دقت.</li>
+        <li>سوم توی <mark>${l('RQ3')}</mark>، یه ${l('reranking')} ساده با <mark>${l('λ = 1')}</mark>، ${l('PopLift')} رو از <mark>۱٫۶۶ به ۱٫۰۹</mark> آورد و تنوع کاتالوگ رو <mark>۳۰٪</mark> بالا برد، بدون افت دقت.</li>
       </ul></div>
       <div class="nc now"><div class="nc-k">ادامه‌ی کار<span class="cue">Space ← اسلاید ۱۳</span></div><ul>
         <li>ادامه‌ی کار هم تست روی دیتاست ${l('500M')}، مدل‌هایی مثل ${l('BPR')}، روش‌های ${l('causal')} مثل ${l('IPS')} و نوشتن مقاله‌ست.</li>
