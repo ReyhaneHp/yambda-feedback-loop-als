@@ -1,0 +1,83 @@
+\clearpage
+\appendix
+\renewcommand{\thesection}{\harfi{section}}
+\renewcommand{\thesubsection}{\harfi{section}.\arabic{subsection}}
+
+\section{نتایج تکمیلی}
+
+\subsection{جست‌وجوی ابرپارامتر}
+\label{app:tuning}
+
+جست‌وجو دو مرحله داشت. ابتدا شش ترکیب با رتبه‌ی \fa{64} آزمایش شد. سپس بهترین ترکیب یک بار با رتبه‌ی \fa{128} و یک بار با $\alpha=40$ تکرار شد. ملاک انتخاب \nd{} در حالت تکرار روی روز اعتبارسنجی بود.
+
+\begin{table}[H]
+\centering\tablesize
+\caption{هشت پیکربندی روی روز اعتبارسنجی، به ترتیب دقت.}
+\label{tab:tuning}
+\gen{tuning}
+\end{table}
+
+\subsection{سناریوها در حالت تکرار}
+
+\begin{table}[H]
+\centering\tablesize
+\caption{سناریوهای آموزش با پروتکل رسمی (همه‌ی هدف‌ها، \fa{4599} کاربر).}
+\label{tab:scenrep}
+\gen{scenarios_repeat}
+\end{table}
+
+\section{کنترل کیفیت و بازتولید}
+
+\subsection{کنترل کیفیت}
+
+\begin{itemize}
+\item \textbf{بررسی‌های خودکار.} گزارش نهایی اجراها \fa{329} بررسی دارد: \fa{311} مورد قبول شده و \fa{18} مورد پرچم خورده است. هر \fa{18} پرچم به یک علت‌اند: سهم کاربران بدون بردار در \Org{} و \Sub{} (\pct{4.5}) از آستانه‌ی \pct{1} بیشتر است. به همین دلیل نتایج این کاربران جدا گزارش شده‌اند.
+\item \textbf{آزمون واحد.} هفت آزمون معیارها را روی داده‌ی کوچک با پاسخ محاسبه‌شده‌ی دستی می‌سنجند.
+\item \textbf{بازبینی.} طراحی و نتایج در دو دور بازبینی شدند. عددهای اصلی با کد مستقل دوباره محاسبه و \fa{10} ایراد پیدا و رفع شد (\code{docs/REVIEW\_1.md} و \code{docs/REVIEW\_2.md}).
+\item \textbf{نشت داده.} محبوبیت، تاریخچه‌ی کاربر و کاتالوگ فقط از بازه‌ی آموزش همان فاز ساخته می‌شوند. در حالت کشف هیچ پیشنهادی از آهنگ‌های شنیده‌شده وجود نداشت.
+\end{itemize}
+
+\subsection{اجرای دوباره}
+
+اجرا به \lr{Java 17} و \lr{Python 3.12} نیاز دارد. نسخه‌ی کتابخانه‌ها در \code{requirements.txt} ثابت شده است (از جمله \lr{PySpark 4.3.0}).
+
+\begin{latin}
+\begin{Verbatim}[samepage=true,fontsize=\small,frame=single,framesep=8pt,rulecolor=\color{black!20}]
+pip install -r requirements.txt
+python scripts/download_data.py
+export PYTHONPATH=src
+python scripts/01_ingest.py
+python scripts/02_build_splits.py
+python scripts/03_rq1_audit.py
+python scripts/04_baselines.py
+python scripts/05_tune_als.py
+python scripts/06_train_scenarios.py --phase test
+python scripts/07_rerank.py
+python scripts/08_report.py
+pytest -q tests
+\end{Verbatim}
+\end{latin}
+
+جدول‌های نتایج و داده‌ی نمودارهای این گزارش دستی وارد نشده‌اند. اسکریپت \code{report/build\_tables.py} آن‌ها را از فایل‌های پوشه‌ی \code{results/tables} می‌سازد.
+
+\section{واژه‌نامه}
+
+\begin{table}[H]
+\centering\tablesize
+\begin{tabular}{lp{10.8cm}}
+\toprule
+\thead{اصطلاح} & \thead{معنی در این گزارش} \\
+\midrule
+ارگانیک (\lr{organic}) & پخشی که کاربر خودش سراغ آن رفته است؛ \code{is\_organic = 1} \\
+پیشنهادمحور (\lr{rec-driven}) & پخشی که از یکی از بخش‌های پیشنهاددهنده‌ی سرویس آمده است؛ \code{is\_organic = 0} \\
+\lr{Listen+} & پخشی که دست‌کم نصف آهنگ در آن شنیده شده است \\
+حالت تکرار (\lr{repeat}) & ارزیابی با پروتکل رسمی، شامل آهنگ‌های قبلاً شنیده‌شده \\
+حالت کشف (\lr{novel}) & ارزیابی فقط روی آهنگ‌هایی که کاربر در آموزش نشنیده است \\
+\PL & محبوبیت پیشنهادها نسبت به تاریخچه‌ی کاربران، منهای یک؛ صفر یعنی بدون سوگیری اضافه \\
+سهم سر (\lr{head share}) & سهم آهنگ‌های بسیار پرطرفدار از \fa{10} پیشنهاد اول \\
+\lr{Coverage@100} & نسبت آهنگ‌های کاتالوگ که در فهرست \fa{100}تایی دست‌کم یک کاربر آمده‌اند \\
+\lr{shuffle} & جابه‌جایی داده میان پارتیشن‌های \lr{Spark}؛ معمولاً پرهزینه‌ترین عملیات \\
+\lr{spill} & نوشتن داده‌ی میانی روی دیسک به علت کمبود حافظه \\
+\bottomrule
+\end{tabular}
+\end{table}

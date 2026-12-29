@@ -1,0 +1,49 @@
+\begin{titlepage}
+\pagecolor{ink}\color{snow}
+\begin{tikzpicture}[remember picture,overlay]
+  % render of the cover scene of the 3D deck, cropped (the deck background is the page colour)
+  \node[anchor=north,inner sep=0] (art) at ([yshift=-1.5cm]current page.north)
+    {\includegraphics[width=12.6cm,trim=10 170 735 40,clip]{../figures/web3d_cover.png}};
+  \shade[top color=ink,bottom color=ink,path fading=fadeup] ([yshift=3cm]art.south west) rectangle ([yshift=-1pt]art.south east);
+  \shade[left color=ink,right color=ink,path fading=west] ([xshift=-1.2cm]art.north east) rectangle ([xshift=1pt,yshift=-1pt]art.south east);
+\end{tikzpicture}
+
+\vspace*{13.1cm}
+{\large\color{pale} گزارش نهایی پروژه‌ی درس تحلیل کلان‌داده‌ها\par}
+\vspace{0.25cm}
+{\linespread{1.45}\selectfont\huge\bfseries
+ممیزی و کاهش آلودگی حلقه‌ی بازخورد و سوگیری محبوبیت در سیستم‌های پیشنهاددهنده\par}
+\vspace{0.35cm}
+{\Large\color{pale} اجرا با \lr{PySpark ALS} روی دیتاست \lr{Yambda-50M}\par}
+
+\vfill
+{\large\textbf{عرفان شفیعی مقدم}\hspace{1.2cm}\textbf{ریحانه هادی‌پور}\par}
+\vspace{0.2cm}
+{\color{pale}\fa{8} دی \fa{1405}\par}
+\vspace{0.2cm}
+{\small\color{steel}\lr{github.com/ReyhaneHp/yambda-feedback-loop-als}\par}
+\end{titlepage}
+\nopagecolor
+
+\section*{چکیده}
+\markboth{چکیده}{}
+\addcontentsline{toc}{section}{چکیده}
+
+سیستم‌های پیشنهاددهنده از رفتار کاربران یاد می‌گیرند، در حالی که بخشی از همین رفتار نتیجه‌ی پیشنهادهای قبلی خود سیستم است. این چرخه، که \term{حلقه‌ی بازخورد}{feedback loop} نام دارد، می‌تواند داده‌ی آموزش را آلوده و \term{سوگیری محبوبیت}{popularity bias} را تشدید کند. بیشتر دیتاست‌های عمومی مشخص نمی‌کنند کدام تعامل از پیشنهاد آمده است. دیتاست \lr{Yambda} برای هر رویداد این برچسب را دارد و امکان بررسی مستقیم اثر حلقه را فراهم می‌کند.
+
+در این پروژه نسخه‌ی \lr{50M} این دیتاست، با \fa{47.8} میلیون رویداد از \fa{10} هزار کاربر، با \lr{PySpark} پردازش شد. مدل \ALS{} روی چهار نسخه از داده آموزش دید: همه‌ی داده، داده‌ی پیشنهادمحور با وزن نصف، فقط داده‌ی ارگانیک، و یک نسخه‌ی کنترل که حجمش با نسخه‌ی ارگانیک برابر است. اثر یک بازرتبه‌بندی ساده با جریمه‌ی محبوبیت نیز سنجیده شد.
+
+\begin{answer}{یافته‌های اصلی}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{داده‌ی پیشنهادمحور در مجموع محبوبیت‌زده‌تر نیست.} سهم آهنگ‌های پرطرفدار در پخش‌های پیشنهادمحور \pct{18.8} و در پخش‌های ارگانیک \pct{21.3} است. حدود \pct{87} این اختلاف از ترکیب کاربران می‌آید.
+\item \textbf{حذف داده‌ی پیشنهادمحور سوگیری \ALS{} را کم نمی‌کند، بلکه بیشتر می‌کند.} معیار \PL{} به اندازه‌ی \fa{0.30} بالا می‌رود و در پیکربندی اصلی، حدود دو سوم این افزایش فقط از کم شدن حجم داده است.
+\item \textbf{منشأ داده تعیین می‌کند مدل چه چیزی را خوب پیش‌بینی کند.} در حجم برابر، مدل ارگانیک کشف‌های خودِ کاربر را \pct{35} بهتر و کشف‌های پیشنهادمحور را \pct{39} بدتر پیش‌بینی می‌کند.
+\item \textbf{بازرتبه‌بندی با $\lambda=1$ سوگیری را بدون افت معنادار دقت کم می‌کند.} \PL{} از \fa{1.66} به \fa{1.09} می‌رسد و پوشش کاتالوگ \pct{30} بیشتر می‌شود.
+\end{enumerate}
+\end{answer}
+
+\textbf{واژه‌های کلیدی:} سیستم پیشنهاددهنده، حلقه‌ی بازخورد، سوگیری محبوبیت، بازخورد ضمنی، \lr{ALS}، \lr{Spark}، \lr{Yambda}
+
+\clearpage
+{\small\setlength{\parskip}{0pt}\linespread{1.0}\selectfont\tableofcontents}
+\clearpage

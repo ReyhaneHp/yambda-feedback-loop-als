@@ -1,0 +1,72 @@
+\section{پیاده‌سازی در \lr{Spark}}
+\label{sec:system}
+
+\subsection{معماری}
+
+کد از یک بسته‌ی پایتون (\code{src/fbloop}) و \fa{9} اسکریپت مرحله‌ای تشکیل شده است. خروجی هر مرحله یک فایل \lr{Parquet} است، پس هر مرحله را می‌توان جداگانه تکرار کرد. زمان اجرا، حجم \lr{shuffle} و \lr{spill} هر گام از \lr{event log} خود \lr{Spark} استخراج و ذخیره می‌شود.
+
+همه‌ی اجراها روی یک لپ‌تاپ \lr{Apple Silicon} با \fa{16} گیگابایت حافظه و در حالت \code{local[4]} انجام شد. مهم‌ترین تنظیم‌ها عبارت‌اند از:
+
+\begin{itemize}
+\item \textbf{حافظه‌ی درایور \fa{6} گیگابایت.} در مرحله‌ی امتیازدهی چهار فرایند پایتون کنار \lr{JVM} کار می‌کنند و به حافظه نیاز دارند.
+\item \textbf{\fa{16} پارتیشن \lr{shuffle} و \lr{AQE} فعال.} مقدار پیش‌فرض \fa{200} برای این حجم داده پارتیشن‌های بسیار کوچک می‌سازد.
+\item \textbf{بلوک‌بندی \fa{8} در \fa{8} برای \ALS} و \lr{checkpoint} در هر \fa{5} تکرار، تا زنجیره‌ی وابستگی \lr{RDD}ها طولانی نشود.
+\item \textbf{یک نخ \lr{BLAS} برای هر فرایند}، تا نخ‌های \lr{NumPy} با وظیفه‌های \lr{Spark} رقابت نکنند.
+\end{itemize}
+
+\subsection{ساخت توزیع‌شده‌ی فهرست \lr{top-K}}
+
+پس از آموزش باید برای \fa{9208} کاربر، امتیاز \fa{628,357} آهنگ محاسبه و بهترین‌ها انتخاب شوند؛ یعنی حدود \fa{5.8} میلیارد امتیاز. تابع آماده‌ی \lr{Spark} بلوک‌های کاربر و آهنگ را در هم ضرب دکارتی می‌کند و نتایج میانی زیادی می‌سازد. در روش ما ماتریس بردارهای آهنگ با دقت \lr{float32} به همه‌ی وظیفه‌ها \lr{broadcast} می‌شود و هر وظیفه، بلوکی از کاربران را با ضرب ماتریسی \lr{NumPy} امتیاز می‌دهد:
+
+\begin{latin}
+\begin{Verbatim}[samepage=true,fontsize=\small,frame=single,framesep=8pt,rulecolor=\color{black!20}]
+bc = spark.sparkContext.broadcast(V)              # item factors, float32
+
+def score(batches):
+    for users in batches:                         # Arrow batches of users
+        S = users.factors @ bc.value.T            # users x items
+        S[seen_pairs(users)] = -np.inf            # novel mode only
+        top = np.argpartition(-S, k)[:, :k]       # O(n) selection
+        yield sort_by_score(users, top, S)
+
+recs = user_factors.repartition(4).mapInPandas(score, schema)
+\end{Verbatim}
+\end{latin}
+
+کد بالا ساده‌شده است؛ نسخه‌ی کامل در \code{src/fbloop/recommend.py} قرار دارد. دو نکته در کارایی آن مؤثر است. تابع \code{argpartition} به‌جای مرتب‌سازی کامل فقط $k$ عضو بزرگ را جدا می‌کند. همچنین حذف آهنگ‌های شنیده‌شده پیش از انتخاب انجام می‌شود، پس هیچ فهرستی ناقص نمی‌ماند.
+
+\subsection{کارایی}
+\label{sec:perf}
+
+\begin{table}[htbp]
+\centering\tablesize
+\caption{ساخت \fa{100} پیشنهاد برای همه‌ی \fa{9208} کاربر با مدل \lr{H1} (رتبه‌ی \fa{128})، یک اجرا برای هر روش.}
+\label{tab:topk}
+\gen{topk}
+\end{table}
+
+روش ما \fa{3.7} برابر سریع‌تر بود و \lr{spill} نداشت، هرچند \lr{shuffle} بیشتری نوشت. برای سنجش درستی، خروجی دو روش روی \fa{200} کاربر مقایسه شد و هم‌پوشانی فهرست‌های \fa{100}تایی بین \fa{0.9998} و \fa{1.0} بود.
+
+\begin{table}[htbp]
+\centering\tablesize
+\caption{هزینه‌ی کل اجراهای ثبت‌شده.}
+\label{tab:perf}
+\gen{perf_total}
+\end{table}
+
+\begin{figure}[htbp]
+\begin{latin}\centering
+\begin{tikzpicture}
+\begin{axis}[clean,xbar,width=11.5cm,height=6cm,bar width=9pt,xmin=0,xmax=39,ymin=-0.6,ymax=5.6,
+  ymajorgrids=false,xmajorgrids,xlabel={\rl{زمان (دقیقه)}},xtick={0,10,20,30},xticklabel={\fatick[0]{\tick}},
+  ytick={0,1,2,3,4,5},yticklabels={\rl{محاسبه‌ی معیارها},\rl{بازرتبه‌بندی},\rl{ساخت فهرست پیشنهاد},\rl{آموزش \lr{ALS}},\rl{ممیزی پرسش ۱},\rl{خواندن و آماده‌سازی داده}},
+  nodes near coords={\fatick[1]{\pgfplotspointmeta}},nodes near coords style={font=\footnotesize,black}]
+\addplot[fill=focus,draw=none] table[x=min,y=y] {generated/perf_groups.dat};
+\end{axis}
+\end{tikzpicture}
+\end{latin}
+\caption{زمان هر مرحله در مجموعه‌ی اصلی آزمایش‌ها (جمعاً \fa{58.3} دقیقه).}
+\label{fig:perf}
+\end{figure}
+
+بیش از نیمی از زمان صرف آموزش \ALS{} می‌شود. هزینه‌ی اصلی آن هم \lr{shuffle} است، نه حجم ورودی. هر برازش با رتبه‌ی \fa{64} روی حدود \fa{9} میلیون زوج \fa{70} تا \fa{90} ثانیه و \fa{4.9} گیگابایت \lr{shuffle} لازم داشت. با رتبه‌ی \fa{128} این مقدارها به \fa{211} تا \fa{239} ثانیه و \fa{9.7} گیگابایت رسید، در حالی که حجم فایل زوج‌ها کمتر از \fa{100} مگابایت است.

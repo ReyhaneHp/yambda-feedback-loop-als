@@ -1,0 +1,135 @@
+% ---------- page ----------
+\usepackage[a4paper,top=2.6cm,bottom=2.5cm,left=2.4cm,right=2.4cm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,multirow}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fadings}
+\tikzfading[name=fadeup,top color=transparent!100,bottom color=transparent!0]
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks,unicode,bookmarksnumbered]{hyperref}
+
+% ---------- colours: the palette of slides/web3d (see :root in src/style.css) ----------
+\definecolor{ink}{HTML}{011627}      % --bg, headings and strong text
+\definecolor{org}{HTML}{2EC4B6}      % organic listens
+\definecolor{rec}{HTML}{FF3366}      % recommendation-driven listens
+\definecolor{focus}{HTML}{20A4F3}    % emphasis
+\definecolor{steel}{HTML}{8FACC2}    % neutral data
+\definecolor{muted}{HTML}{35546C}    % secondary text, neutral dark data
+\definecolor{snow}{HTML}{F6F7F8}
+\definecolor{pale}{HTML}{B3C3D0}
+\colorlet{softfocus}{focus!10}
+\colorlet{softsteel}{steel!16}
+
+% ---------- Persian (must come last) ----------
+% bidi still patches array with a macro that newer array versions no longer define
+\providecommand\UseMathForPositioningText{}
+\usepackage{xepersian}
+\settextfont[Path=../slides/fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,
+  ItalicFont=*-Regular,BoldItalicFont=*-Bold,Scale=0.95]{Vazirmatn}
+\defpersianfont\fafont[Path=../slides/fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,Scale=0.95]{Vazirmatn}
+\setlatintextfont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,ItalicFont=*-Italic,Scale=0.86]{Inter}
+\setlatinmonofont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,Scale=0.82]{JetBrainsMono}
+\linespread{1.32}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\emergencystretch=2em
+\widowpenalty=10000
+\clubpenalty=10000
+
+% ---------- numbers: ASCII in the source, Persian digits on paper ----------
+% Signs and brackets are set in the Latin font so that they stay on the left of the number.
+\ExplSyntaxOn
+\tl_new:N \l_fa_tl
+\cs_new_protected:Npn \fa_sign:n #1 { { \latinfont #1 } }
+\cs_new_protected:Npn \fa_print:n #1
+  {
+    \tl_set:Nx \l_fa_tl { \tl_to_str:n {#1} }
+    \regex_replace_all:nnN { \. } { ٫ } \l_fa_tl
+    \regex_replace_all:nnN { , }  { ٬ } \l_fa_tl
+    \regex_replace_all:nnN { \- } { \c{fa_sign:n}\cB\{−\cE\} } \l_fa_tl
+    \regex_replace_all:nnN { \+ } { \c{fa_sign:n}\cB\{\+\cE\} } \l_fa_tl
+    \tl_use:N \l_fa_tl
+  }
+\cs_generate_variant:Nn \fa_print:n { x }
+\NewDocumentCommand \fa  { m }   { \LRE { \fafont \fa_print:x {#1} } }
+\NewDocumentCommand \pct { m }   { \LRE { \fafont \fa_print:x {#1} \hbox{٪} } }
+\NewDocumentCommand \ci  { m m } { \LRE { \fafont \fa_sign:n{[} \fa_print:x {#1} \fa_sign:n{,}\, \fa_print:x {#2} \fa_sign:n{]} } }
+\ExplSyntaxOff
+
+% ---------- shortcuts ----------
+\newcommand{\PL}{\lr{PopLift}}
+\newcommand{\nd}{\lr{NDCG@10}}
+\newcommand{\ALS}{\lr{ALS}}
+\newcommand{\Full}{\lr{Full}}
+\newcommand{\Org}{\lr{Organic}}
+\newcommand{\Sub}{\lr{full\_sub}}
+\newcommand{\code}[1]{\lr{\texttt{#1}}}
+\newcommand{\thead}[1]{\textbf{#1}}
+\newcommand{\gen}[1]{\input{generated/#1}}
+\newcommand{\term}[2]{#1 (\lr{#2})}
+
+% ---------- headings ----------
+\AtBeginDocument{\renewcommand{\thesubsection}{\LRE{\mbox{\arabic{section}}.\mbox{\arabic{subsection}}}}}
+\pdfstringdefDisableCommands{\def\LRE#1{#1}\def\mbox#1{#1}\def\lr#1{#1}\def\fa#1{#1}\def\pct#1{#1}}
+\let\origsection\section
+\renewcommand{\section}{\Needspace*{7\baselineskip}\origsection}
+\let\origsubsection\subsection
+\renewcommand{\subsection}{\Needspace*{4\baselineskip}\origsubsection}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.7em}{}[{\color{focus}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{muted}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{20pt}{10pt}
+\titlespacing*{\subsection}{0pt}{14pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[R]{\small\color{muted}\nouppercase{\leftmark}}
+\fancyhead[L]{\small\color{muted}\lr{Yambda-50M · PySpark ALS}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+
+\captionsetup{font=small,labelfont={bf,color=ink},skip=6pt}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\setlist{itemsep=2pt,topsep=2pt,parsep=2pt}
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\tablesize}{\footnotesize}
+
+% ---------- boxes ----------
+\newtcolorbox{answer}[1]{enhanced,colback=softfocus,colframe=focus,boxrule=0pt,arc=2pt,
+  left=10pt,right=10pt,top=7pt,bottom=7pt,before skip=10pt,after skip=10pt,
+  before upper={{\bfseries\color{ink}#1\par}\vspace{2pt}}}
+\newtcolorbox{note}[1]{enhanced,colback=softsteel,colframe=steel,boxrule=0pt,arc=2pt,
+  left=10pt,right=10pt,top=7pt,bottom=7pt,before skip=10pt,after skip=10pt,
+  before upper={{\bfseries\color{ink}#1\par}\vspace{2pt}}}
+
+% ---------- plots ----------
+\newcommand{\fatick}[2][2]{\pgfmathprintnumberto[fixed,fixed zerofill,precision=#1,assume math mode=true,1000 sep={}]{#2}{\tmptick}\fa{\tmptick}}
+\pgfplotsset{
+  clean/.style={
+    axis line style={muted!70}, tick style={muted!70}, tick align=outside, tickpos=left,
+    ymajorgrids, grid style={black!9}, axis x line*=bottom, axis y line*=left,
+    label style={font=\footnotesize}, tick label style={font=\footnotesize},
+    legend style={draw=none,fill=none,font=\footnotesize,/tikz/every even column/.append style={column sep=8pt}},
+    legend cell align=left,
+  },
+  swatch/.style={legend image code/.code={\fill[##1,draw=none] (0cm,-0.09cm) rectangle (0.32cm,0.11cm);}},
+  eb/.style={error bars/.cd,error bar style={line width=0.7pt,black!75},error mark options={rotate=90,black!75,mark size=2.2pt}},
+}
+\tikzset{
+  box/.style={draw=#1,fill=#1!14,rounded corners=2.5pt,align=center,font=\footnotesize,inner sep=5pt,minimum height=9mm},
+  box/.default=steel,
+  flow/.style={-{Stealth[length=2.3mm]},line width=0.8pt,color=muted},
+}

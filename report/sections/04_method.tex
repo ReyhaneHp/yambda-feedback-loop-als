@@ -1,0 +1,121 @@
+\section{روش}
+
+شکل~\ref{fig:pipeline} مسیر کلی را نشان می‌دهد. همه‌ی سناریوها از یک جدول زوج مشترک ساخته می‌شوند و با همان کاربران، کاتالوگ و معیارها ارزیابی می‌شوند.
+
+\begin{figure}[htbp]
+\begin{latin}\centering
+\begin{tikzpicture}[node distance=6mm and 5mm,every node/.append style={minimum height=12mm}]
+  \node[box=muted,text width=62mm] (raw) {\rl{داده‌ی خام \lr{Yambda-50M}: ۴۷٫۸ میلیون رویداد}};
+  \node[box=muted,text width=62mm,below=of raw] (pairs) {\rl{زوج‌های \lr{Listen+} با شمارنده‌ی ارگانیک و پیشنهادمحور}};
+  \node[box=steel,text width=25mm,below=11mm of pairs,xshift=-46.5mm] (full) {\lr{\textbf{Full}}\\ $w=1$};
+  \node[box=steel,text width=25mm,right=of full] (dw) {\lr{\textbf{dw\_0.5}}\\ $w=0.5$};
+  \node[box=org,text width=25mm,right=of dw] (org) {\lr{\textbf{Organic}}\\ $w=0$};
+  \node[box=focus,text width=25mm,right=of org] (sub) {\lr{\textbf{full\_sub}}\\ \rl{کنترل هم‌حجم}};
+  \node[box=steel,text width=25mm,below=of full] (rr) {\rl{بازرتبه‌بندی}\\ $s'=\tilde s-\lambda\tilde p$};
+  \node[box=muted,text width=92mm,below=24mm of pairs,yshift=-23mm] (eval) {\rl{ارزیابی: دقت، پوشش و سوگیری در دو حالت تکرار و کشف}};
+  \node[box=muted,text width=92mm,below=of eval] (boot) {\rl{بوت‌استرپ زوجی با ۱۰۰۰ بازنمونه‌گیری، و سه بذر \lr{ALS}}};
+  \draw[flow] (raw) -- (pairs);
+  \foreach \n in {full,dw,org,sub} \draw[flow] (pairs.south) -- ++(0,-4.5mm) -| (\n.north);
+  \draw[flow] (full) -- (rr);
+  \draw[flow] (rr.south) -- (rr.south|-eval.north);
+  \foreach \n in {dw,org} \draw[flow] (\n.south) -- (\n.south|-eval.north);
+  \draw[flow] (sub.south) |- (eval.east);
+  \draw[flow] (full.west) -- ++(-3.5mm,0) |- (eval.west);
+  \draw[flow] (eval) -- (boot);
+\end{tikzpicture}
+\end{latin}
+\caption{خط لوله‌ی آزمایش.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{ساخت امتیاز و سناریوهای آموزش}
+
+ورودی \ALS{} برای هر زوج این است:
+\begin{equation}
+r_{ui}=\log\bigl(1+n^{\mathrm{org}}_{ui}+w\,n^{\mathrm{rec}}_{ui}\bigr).
+\label{eq:rating}
+\end{equation}
+لگاریتم جلوی تسلط چند زوج با تکرار بسیار زیاد را می‌گیرد. پارامتر $w$ وزن پخش‌های پیشنهادمحور است و زوج‌هایی که $r_{ui}=0$ دارند از آموزش کنار می‌روند.
+
+\begin{table}[htbp]
+\centering\tablesize
+\caption{سناریوهای آموزش.}
+\label{tab:scenarios}
+\begin{tabular}{lclp{6.6cm}}
+\toprule
+\thead{سناریو} & \thead{زوج آموزش} & \thead{ساخت} & \thead{نقش} \\
+\midrule
+\Full & \fa{8,955,841} & $w=1$ & مدل معمول روی همه‌ی داده؛ مبنای مقایسه \\
+\lr{dw\_0.5} & \fa{8,955,841} & $w=0.5$ & کاهش اثر داده‌ی پیشنهادمحور بدون حذف آن \\
+\Org & \fa{3,523,222} & $w=0$ & آموزش فقط روی انتخاب‌های خود کاربر \\
+\Sub & \fa{3,523,222} & $w=1$ & نمونه‌ی تصادفی از \Full{} با حجم برابر با \Org \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{note}{چرا کنترل هم‌حجم لازم است؟}
+سناریوی \Org{} دو چیز را هم‌زمان تغییر می‌دهد: نوع داده عوض می‌شود و \pct{61} زوج‌ها هم حذف می‌شوند. در \Sub{} برای هر کاربر دقیقاً به تعداد زوج‌های ارگانیک او، از \emph{همه‌ی} زوج‌هایش نمونه می‌گیریم. در نتیجه:
+\begin{itemize}
+\item اختلاف \Sub{} با \Full{} \textbf{اثر حجم} است؛
+\item اختلاف \Org{} با \Sub{} \textbf{اثر نوع داده} در حجم برابر است.
+\end{itemize}
+\end{note}
+
+\textbf{کاربران بدون تاریخچه‌ی ارگانیک.} \fa{416} کاربر (\pct{4.5}) هیچ زوج ارگانیکی ندارند و در \Org{} و \Sub{} برداری نمی‌گیرند. فهرست این کاربران با محبوب‌ترین آهنگ‌های ارگانیک پر می‌شود. چون چنین فهرستی بسیار محبوبیت‌زده است، مقایسه‌های پرسش \fa{2} فقط روی کاربرانی انجام شده که در هر سه مدل بردار دارند. اثر این گروه جداگانه گزارش می‌شود.
+
+\subsection{بازرتبه‌بندی با جریمه‌ی محبوبیت}
+
+این روش مدل را تغییر نمی‌دهد. برای هر کاربر \fa{500} نامزد اول مدل \Full{} گرفته و با رابطه‌ی زیر دوباره مرتب می‌شوند:
+\begin{equation}
+s'_{ui}=\underbrace{\frac{s_{ui}-\min_j s_{uj}}{\max_j s_{uj}-\min_j s_{uj}}}_{\text{\rl{امتیاز نرمال‌شده}}}
+-\lambda\,\underbrace{\frac{\log(1+\mathrm{pop}(i))}{\log(1+\max_j \mathrm{pop}(j))}}_{\text{\rl{محبوبیت نرمال‌شده}}},
+\label{eq:rerank}
+\end{equation}
+که $\mathrm{pop}(i)$ تعداد شنوندگان یکتای آهنگ در داده‌ی آموزش است. هر دو جمله بین صفر و یک هستند، پس $\lambda=1$ یعنی هر دو با مقیاس یکسان وارد می‌شوند. مقدارهای $\lambda\in\{0.25,\,0.5,\,1,\,2,\,4\}$ آزمایش شدند.
+
+\subsection{دو حالت ارزیابی و سه نوع هدف}
+
+\begin{itemize}
+\item \textbf{تکرار (\lr{repeat}).} پروتکل رسمی بنچمارک. آهنگ‌های شنیده‌شده هم در نامزدها و هم در هدف‌ها می‌مانند.
+\item \textbf{کشف (\lr{novel}).} آهنگ‌هایی که کاربر در آموزش شنیده است از نامزدها و هدف‌ها حذف می‌شوند. این حالت توان مدل در معرفی آهنگ تازه را می‌سنجد و مبنای اصلی نتیجه‌گیری‌هاست.
+\end{itemize}
+در هر حالت، هدف‌ها به سه شکل بررسی می‌شوند: همه، فقط ارگانیک، و فقط پیشنهادمحور.
+
+\subsection{مدل‌های پایه}
+
+چهار مدل ساده برای مقایسه ساخته شد: \lr{Random}، \lr{MostPop} (پرشنونده‌ترین آهنگ‌ها)، \lr{MostPop-org} (همان، فقط با داده‌ی ارگانیک) و \lr{Recency} که \fa{100} آهنگ آخر کاربر را دوباره پیشنهاد می‌کند. مدل آخر فقط در حالت تکرار معنا دارد.
+
+\subsection{معیارها}
+
+فرض کنید $R_u$ فهرست پیشنهادی و $T_u$ مجموعه‌ی هدف کاربر $u$ باشد.
+
+\textbf{دقت.} معیار اصلی \nd{} است~\cite{ndcg} که به پیشنهاد درست در رتبه‌های بالاتر امتیاز بیشتری می‌دهد:
+\begin{equation}
+\mathrm{NDCG@}k(u)=\frac{\sum_{r=1}^{k}\mathbf{1}[R_u(r)\in T_u]/\log_2(r+1)}{\sum_{r=1}^{\min(|T_u|,k)}1/\log_2(r+1)},
+\qquad
+\mathrm{Recall@}k(u)=\frac{|R_u^{(k)}\cap T_u|}{\min(|T_u|,k)}.
+\end{equation}
+
+\textbf{سوگیری.} اگر $\varphi(i)$ نسبت کاربرانی باشد که آهنگ $i$ را شنیده‌اند، $\mathrm{ARP@}k$ میانگین $\varphi$ در فهرست پیشنهادی است. معیار اصلی سوگیری آن را با تاریخچه‌ی خود کاربران مقایسه می‌کند:
+\begin{equation}
+\mathrm{PopLift@}k=\frac{\mathrm{ARP@}k}{\mathrm{ARP}_{\mathrm{profile}}}-1.
+\label{eq:poplift}
+\end{equation}
+مقدار صفر یعنی پیشنهادها به اندازه‌ی تاریخچه‌ی کاربران محبوب‌اند. مقدار \fa{1.66} یعنی \fa{2.66} برابر محبوب‌تر.
+
+\textbf{معیارهای مکمل.} \textbf{سهم سر} سهم جایگاه‌هایی از \fa{10} پیشنهاد اول است که به «سر» توزیع می‌رسد. سر یعنی پرشنونده‌ترین آهنگ‌هایی که با هم \pct{20} زوج‌های آموزش را دارند، یعنی حدود \fa{1900} آهنگ یا \pct{0.3} کاتالوگ. \lr{Coverage@100} نسبتی از کاتالوگ است که دست‌کم در فهرست \fa{100}تایی یک کاربر آمده باشد. ضریب جینی هم محاسبه شد، ولی چون برای همه‌ی مدل‌ها نزدیک \fa{0.99} است، مبنای نتیجه‌گیری نیست.
+
+\subsection{عدم قطعیت}
+
+بازه‌های اطمینان \pct{95} با \term{بوت‌استرپ زوجی}{paired bootstrap} روی کاربران و \fa{1000} بازنمونه‌گیری محاسبه شده‌اند. چون هر دو مدل روی همان کاربران مقایسه می‌شوند، تفاوت‌های فردی کاربران حذف می‌شود. در این گزارش «معنادار» یعنی بازه‌ی اطمینان شامل صفر نباشد. این بازه‌ها فقط نمونه‌گیری کاربران را پوشش می‌دهند. تغییر بذر \ALS{} و نمونه‌ی \Sub{} جداگانه در بخش~\ref{sec:seeds} بررسی شده است.
+
+\subsection{ابرپارامترها}
+
+هشت پیکربندی روی روز اعتبارسنجی آزمایش شد (پیوست~\ref{app:tuning}). برای این‌که نتیجه‌ها به یک تنظیم خاص وابسته نباشند، سناریوها با دو پیکربندی \lr{H1} و \lr{H2} اجرا شدند. \lr{H3} و \lr{H4} فقط برای بررسی مرز دقت و سوگیری روی \Full{} به کار رفتند. تعداد تکرارهای \ALS{} در همه‌ی اجراها \fa{10} است.
+
+\begin{table}[htbp]
+\centering\tablesize
+\caption{پیکربندی‌ها و نتیجه‌ی مدل \Full{} با هرکدام (روز آزمون، حالت کشف).}
+\label{tab:hp}
+\gen{hp_sets}
+\end{table}

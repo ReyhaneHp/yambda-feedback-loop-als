@@ -1,0 +1,237 @@
+\section{نتایج}
+
+عددهای این بخش از روز آزمون‌اند. اگر چیز دیگری گفته نشده باشد، پیکربندی \lr{H1} و حالت کشف مبنا هستند.
+
+\subsection{درستی پیاده‌سازی و معنای دقت}
+
+\begin{table}[htbp]
+\centering\tablesize
+\caption{مقایسه‌ی \nd{} با مقاله‌ی \lr{Yambda}، با پروتکل رسمی.}
+\label{tab:sanity}
+\gen{sanity}
+\end{table}
+
+پیاده‌سازی ما به \pct{94.5} عدد منتشرشده برای \ALS{} می‌رسد. تطابق کامل انتظار نمی‌رفت: مقاله از کتابخانه و جست‌وجوی ابرپارامتر دیگری استفاده کرده و \lr{MostPop} آن افت زمانی هم دارد.
+
+\begin{table}[htbp]
+\centering\tablesize
+\caption{مدل‌های پایه در برابر \ALS{} (\fa{4599} کاربر در حالت تکرار و \fa{3563} کاربر در حالت کشف).}
+\label{tab:baselines}
+\gen{baselines}
+\end{table}
+
+جدول~\ref{tab:baselines} نکته‌ی مهمی درباره‌ی خود بنچمارک نشان می‌دهد. در پروتکل رسمی، تکرار ساده‌ی \fa{100} آهنگ آخر کاربر \fa{3.8} برابر بهتر از \ALS{} تنظیم‌شده عمل می‌کند، چون حدود دو سوم هدف‌ها تکراری‌اند. پس دقت در این پروتکل بیشتر توان \emph{بازپخش} را می‌سنجد. در حالت کشف، \ALS{} حدود \fa{2.2} برابر \lr{MostPop} دقت دارد. دقت مطلق در این حالت پایین است، چون مدل باید از میان بیش از \fa{600} هزار آهنگ، شنیده‌های تازه‌ی یک روز را حدس بزند.
+
+\subsection{پرسش \fa{1}: آیا مصرف پیشنهادمحور محبوبیت‌زده‌تر است؟}
+
+\begin{table}[htbp]
+\centering\tablesize
+\caption{تمرکز مصرف به تفکیک منشأ، در کل دوره. جینی و سهم \pct{1} بالا روی کاتالوگ مشترک هر نوع رویداد محاسبه شده‌اند.}
+\label{tab:rq1conc}
+\resizebox{\textwidth}{!}{\gen{rq1_concentration}}
+\end{table}
+
+در نگاه کلی، پخش‌های پیشنهادمحور کمتر از پخش‌های ارگانیک روی آهنگ‌های سر متمرکزند (\fa{0.188} در برابر \fa{0.213}). ضریب جینی آن‌ها کمی بالاتر است، چون تعداد آهنگ‌های یکتای کمتری را پوشش می‌دهند. دو گروه آهنگ‌های یکسانی را هم بالا نمی‌آورند: شباهت ژاکار \fa{1000} آهنگ اول دو فهرست فقط \fa{0.35} است.
+
+\textbf{این اختلاف از کجا می‌آید؟} کاربران سهم یکسانی از پیشنهاد نمی‌گیرند. میانه‌ی سهم پخش ارگانیک \fa{0.54} است، اما دهک پایین کاربران کمتر از \fa{0.07} و دهک بالا بیش از \fa{0.98} دارند. پس اختلاف کلی را به دو بخش تجزیه کردیم:
+\begin{itemize}
+\item \textbf{اثر ترکیب کاربران:} \emph{چه کسانی} بیشتر از راه پیشنهاد گوش می‌کنند؟
+\item \textbf{اثر درون‌کاربر:} \emph{یک کاربر مشخص} از راه پیشنهاد چه نوع آهنگی می‌شنود؟
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\tablesize
+\caption{تجزیه‌ی اختلاف سهم سر (پیشنهادمحور منهای ارگانیک) با بازه‌ی اطمینان \pct{95}.}
+\label{tab:rq1dec}
+\resizebox{\textwidth}{!}{\gen{rq1_decomposition}}
+\end{table}
+
+\begin{figure}[htbp]
+\begin{latin}\centering
+\begin{tikzpicture}
+\begin{axis}[clean,ybar,width=13.2cm,height=6.4cm,bar width=20pt,enlarge x limits=0.24,
+  ymin=-3.2,ymax=4.4,ytick={-2,0,2,4},yticklabel={\fatick[0]{\tick}},ylabel={\rl{اختلاف سهم سر (واحد درصد)}},
+  xtick={0,1,2},xticklabels={\rl{کل دوره، تعداد پخش},\rl{بازه‌ی آموزش، تعداد شنونده},\rl{همان، وزن برابر زوج‌ها}},
+  extra y ticks={0},extra y tick labels={},extra y tick style={grid style={black!55}},
+  every legend image post/.append style={draw=none},legend style={at={(0.02,0.98)},anchor=north west,legend columns=1}]
+\addplot[swatch,fill=steel,draw=none,eb,y dir=both,y explicit] table[x=x,y=comp,y error plus=cp,y error minus=cm] {generated/rq1_decomposition.dat};
+\addplot[swatch,fill=focus,draw=none,eb,y dir=both,y explicit] table[x=x,y=within,y error plus=wp,y error minus=wm] {generated/rq1_decomposition.dat};
+\legend{\rl{اثر ترکیب کاربران},\rl{اثر درون‌کاربر}}
+\end{axis}
+\end{tikzpicture}
+\end{latin}
+\caption{اثر ترکیب کاربران در هر سه تعریف منفی است، اما علامت و اندازه‌ی اثر درون‌کاربر به تعریف محبوبیت بستگی دارد.}
+\label{fig:rq1dec}
+\end{figure}
+
+با تعریف کل دوره، \pct{87} اختلاف از ترکیب کاربران می‌آید و اثر درون‌کاربر از صفر قابل تشخیص نیست. کسانی که بیشتر از پیشنهاد استفاده می‌کنند، در کل سلیقه‌ی خاص‌تری دارند.
+
+با تعریفی که مدل‌های ما به کار می‌برند (تعداد شنونده در بازه‌ی آموزش)، اختلاف کلی تقریباً صفر است. در این حالت دو اثر یکدیگر را خنثی می‌کنند و پخش‌های پیشنهادمحورِ یک کاربر اندکی پرطرفدارتر از پخش‌های ارگانیک خود اوست (میانه‌ی اختلاف \fa{0.019}، بازه‌ی \ci{0.016}{0.022}).
+
+\begin{answer}{پاسخ پرسش \fa{1}}
+مصرف پیشنهادمحور در مجموع محبوبیت‌زده‌تر از مصرف ارگانیک نیست و فرضیه‌ی اول در سطح کل داده تأیید نمی‌شود. اختلاف کلی بیشتر نشان می‌دهد چه کسانی از پیشنهاد استفاده می‌کنند. در سطح یک کاربر، پیشنهادها یا هم‌سطح انتخاب‌های خود او هستند یا کمی پرطرفدارتر، و این به تعریف محبوبیت بستگی دارد.
+\end{answer}
+
+\subsection{پرسش \fa{2}: حذف داده‌ی پیشنهادمحور چه می‌کند؟}
+
+\begin{table}[htbp]
+\centering\tablesize
+\caption{سناریوهای آموزش در حالت کشف (همه‌ی هدف‌ها، \fa{3563} کاربر، شامل کاربران بدون تاریخچه‌ی ارگانیک).}
+\label{tab:scen}
+\gen{scenarios_novel}
+\end{table}
+
+\textbf{مدل \ALS{} محبوبیت را تقویت می‌کند.} حتی روی همه‌ی داده، \fa{10} پیشنهاد اول \Full{} به‌طور میانگین \fa{2.66} برابر تاریخچه‌ی کاربران محبوب‌اند. حدود \fa{1900} آهنگ سر، که \pct{0.3} کاتالوگ‌اند، \pct{61} جایگاه‌ها را می‌گیرند. بخش اول فرضیه‌ی دوم تأیید می‌شود.
+
+\textbf{حذف داده‌ی پیشنهادمحور این سوگیری را بیشتر می‌کند.} جدول~\ref{tab:rq2dec} و شکل~\ref{fig:rq2dec} اختلاف را روی کاربرانی نشان می‌دهند که در هر سه مدل بردار دارند.
+
+\begin{table}[htbp]
+\centering\tablesize
+\caption{تجزیه‌ی تغییر \PL{} با بازه‌ی اطمینان \pct{95}، روی \fa{3435} کاربر در حالت کشف و \fa{4463} کاربر در حالت تکرار.}
+\label{tab:rq2dec}
+\gen{rq2_decomposition}
+\end{table}
+
+\begin{figure}[htbp]
+\begin{latin}\centering
+\begin{tikzpicture}
+\begin{axis}[clean,ybar,width=13.2cm,height=6.4cm,bar width=19pt,enlarge x limits=0.18,
+  ymin=0,ymax=0.36,ytick={0,0.1,0.2,0.3},yticklabel={\fatick[1]{\tick}},ylabel={\rl{افزایش \lr{PopLift@10} نسبت به \lr{Full}}},
+  xtick={0,1,2,3},xticklabels={\rl{\lr{H1}، کشف},\rl{\lr{H1}، تکرار},\rl{\lr{H2}، کشف},\rl{\lr{H2}، تکرار}},
+  every legend image post/.append style={draw=none},legend style={at={(0.5,1.03)},anchor=south,legend columns=2}]
+\addplot[swatch,fill=steel,draw=none,eb,y dir=both,y explicit] table[x=x,y=vol,y error plus=vp,y error minus=vm] {generated/rq2_components.dat};
+\addplot[swatch,fill=focus,draw=none,eb,y dir=both,y explicit] table[x=x,y=res,y error plus=rp,y error minus=rm] {generated/rq2_components.dat};
+\legend{\rl{اثر حجم داده},\rl{اثر نوع داده}}
+\end{axis}
+\end{tikzpicture}
+\end{latin}
+\caption{هر دو مؤلفه در هر چهار حالت مثبت‌اند، اما سهم هرکدام به پیکربندی بستگی دارد.}
+\label{fig:rq2dec}
+\end{figure}
+
+\begin{itemize}
+\item در \lr{H1} دو سوم افزایش (\fa{0.20} از \fa{0.30}) در کنترل هم‌حجم هم دیده می‌شود، یعنی از کمتر شدن داده می‌آید و ربطی به منشأ آن ندارد.
+\item در \lr{H2} سهم دو اثر نزدیک به هم است (\fa{0.17} و \fa{0.20}). پس نسبت «دو سوم» مخصوص \lr{H1} است، ولی جهت هر دو اثر پایدار می‌ماند.
+\item کاربران بدون تاریخچه‌ی ارگانیک، که فهرست محبوب‌ترین‌ها را می‌گیرند، روی کل جمعیت \fa{0.18} واحد دیگر اضافه می‌کنند و اختلاف را به \fa{0.49} می‌رسانند.
+\item نصف کردن وزن داده‌ی پیشنهادمحور هم، بدون حذف هیچ زوجی، \PL{} را بالا می‌برد: \fa{0.08} در \lr{H1} و \fa{0.22} در \lr{H2}.
+\end{itemize}
+
+\textbf{چرا داده‌ی ارگانیک فهرست محبوب‌تری می‌سازد؟} کاربران را بر اساس سهم پخش ارگانیکشان به چهار گروه مساوی تقسیم کردیم (شکل~\ref{fig:quart}). افزایش سوگیری در کاربرانی متمرکز است که بیشتر از راه پیشنهاد گوش می‌کنند. زوج‌های ارگانیک اندک این گروه پرطرفدارتر از بقیه‌ی تاریخچه‌ی آن‌هاست، پس مدلی که فقط همین زوج‌ها را ببیند پیشنهادهای محبوب‌تری می‌دهد. در گروه چهارم اثر برعکس است.
+
+\begin{figure}[htbp]
+\begin{latin}\centering
+\begin{tikzpicture}
+\begin{axis}[clean,ybar,width=12.4cm,height=6cm,bar width=30pt,enlarge x limits=0.18,
+  ymin=-0.32,ymax=0.64,ytick={-0.2,0,0.2,0.4,0.6},yticklabel={\fatick[1]{\tick}},ylabel={\rl{اثر نوع داده بر \lr{PopLift}}},
+  xtick={0,1,2,3},xticklabels={\rl{گروه ۱},\rl{گروه ۲},\rl{گروه ۳},\rl{گروه ۴}},
+  xlabel={\rl{چارک سهم پخش ارگانیک (گروه ۱ کمترین، گروه ۴ بیشترین)}},
+  extra y ticks={0},extra y tick labels={},extra y tick style={grid style={black!55}}]
+\addplot[swatch,fill=focus,draw=none,eb,y dir=both,y explicit] table[x=x,y=d,y error plus=ep,y error minus=em] {generated/rq2_quartiles.dat};
+\end{axis}
+\end{tikzpicture}
+\end{latin}
+\caption{اثر نوع داده (\Org{} منهای \Sub) در چهار گروه کاربری، \lr{H1} و حالت کشف.}
+\label{fig:quart}
+\end{figure}
+
+همین توضیح با نگاه به ورودی مدل‌ها هم سازگار است. اگر \PL{} نسبت به داده‌ای محاسبه شود که هر مدل واقعاً دیده است، در \lr{H1} دو مدل برابرند (\fa{1.90} و \fa{1.89}، بازه‌ی اختلاف \ci{-0.03}{+0.06}). در \lr{H2} اختلافی به اندازه‌ی \fa{0.11} باقی می‌ماند. پس دست‌کم در \lr{H1}، اثر نوع داده را محبوب‌تر بودن خود ورودی توضیح می‌دهد، نه تقویت بیشتر توسط الگوریتم.
+
+\textbf{منشأ داده چه چیزی را عوض می‌کند؟} دقت کلی دو مدل هم‌حجم تفاوت معناداری ندارد، اما این برابری دو اثر بزرگ و مخالف را پنهان می‌کند (جدول~\ref{tab:align}).
+
+\begin{table}[htbp]
+\centering\tablesize
+\caption{\nd{} دو مدل هم‌حجم به تفکیک منشأ هدف، در حالت کشف.}
+\label{tab:align}
+\gen{rq2_alignment}
+\end{table}
+
+\begin{figure}[htbp]
+\begin{latin}\centering
+\begin{tikzpicture}
+\begin{axis}[clean,width=12.6cm,height=5.6cm,xmin=-6.5,xmax=9,ymin=-0.6,ymax=2.6,ymajorgrids=false,xmajorgrids,
+  xtick={-6,-3,0,3,6,9},xticklabel={\fatick[0]{\tick}},xlabel={\rl{تغییر \lr{NDCG@10} (در مقیاس یک‌هزارم)}},
+  ytick={0,1,2},yticklabels={\rl{همه‌ی هدف‌ها},\rl{هدف پیشنهادمحور},\rl{هدف ارگانیک}},
+  extra x ticks={0},extra x tick labels={},extra x tick style={grid style={black!55}},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2}]
+\addplot+[only marks,mark=*,mark size=3pt,mark options={fill=focus,draw=focus},error bars/.cd,x dir=both,x explicit,error bar style={focus,line width=1pt}]
+  table[x=d,y expr=\thisrow{y}+0.13,x error plus=ep,x error minus=em] {generated/rq2_alignment_H1.dat};
+\addplot+[only marks,mark=square*,mark size=2.7pt,mark options={fill=muted,draw=muted},error bars/.cd,x dir=both,x explicit,error bar style={muted,line width=1pt}]
+  table[x=d,y expr=\thisrow{y}-0.13,x error plus=ep,x error minus=em] {generated/rq2_alignment_H2.dat};
+\legend{\lr{H1},\lr{H2}}
+\end{axis}
+\end{tikzpicture}
+\end{latin}
+\caption{تغییر دقت هنگام جایگزینی داده‌ی مخلوط با داده‌ی ارگانیک هم‌حجم (\Org{} منهای \Sub).}
+\label{fig:align}
+\end{figure}
+
+مدل ارگانیک کشف‌های خودِ کاربر را بهتر و کشف‌های پیشنهادمحور را بدتر پیش‌بینی می‌کند. افت روی هدف پیشنهادمحور در هر دو پیکربندی معنادار است. بهبود روی هدف ارگانیک در \lr{H1} معنادار است و در \lr{H2} هم‌جهت ولی نامعنادار (بازه‌ی \ci{-0.0005}{+0.0054}).
+
+این نتیجه برای ارزیابی آفلاین مهم است. وقتی \pct{74} هدف‌های تازه خود از پیشنهاد آمده‌اند، مدلی که از داده‌ی پیشنهادمحور یاد گرفته باشد در آزمون پاداش می‌گیرد. بخشی از این پاداش می‌تواند به‌خاطر بازتولید رفتار سیستم قبلی باشد، نه شناخت بهتر سلیقه.
+
+\begin{answer}{پاسخ پرسش \fa{2}}
+حذف داده‌ی پیشنهادمحور سوگیری محبوبیت \ALS{} را کم نمی‌کند، بلکه آن را بالا می‌برد. بخش بزرگی از این افزایش هزینه‌ی از دست دادن داده است. اثر اصلی منشأ داده بر \emph{نوع} پیش‌بینی است: داده‌ی ارگانیک مدل را به انتخاب‌های خود کاربر نزدیک‌تر و از رد پای سیستم قبلی دورتر می‌کند.
+\end{answer}
+
+\subsection{پرسش \fa{3}: کاهش سوگیری با بازرتبه‌بندی}
+
+\begin{table}[htbp]
+\centering\tablesize
+\caption{اثر $\lambda$ بر مدل \Full{} با \lr{H1}. ستون‌های بازه، فاصله‌ی اطمینان \pct{95} تغییر \nd{} نسبت به \Full{} هستند. بقیه‌ی ستون‌ها از حالت کشف‌اند.}
+\label{tab:rerank}
+\resizebox{\textwidth}{!}{\gen{rerank}}
+\end{table}
+
+با $\lambda=1$ محبوبیت \fa{10} پیشنهاد اول \pct{21} کم می‌شود، \PL{} از \fa{1.66} به \fa{1.09} و سهم سر از \pct{61} به \pct{49} می‌رسد و پوشش کاتالوگ \pct{30} بالا می‌رود. تغییر دقت در هیچ‌یک از دو حالت معنادار نیست. کران پایین بازه‌ی اطمینان در حالت کشف نشان می‌دهد که افت احتمالی دقت بیش از حدود \pct{4} نیست.
+
+با $\lambda=2$ سوگیری در حالت کشف به \fa{0.53} می‌رسد و دقت کشف هنوز افت معناداری ندارد، اما دقت در حالت تکرار به‌طور معنادار کم می‌شود. با $\lambda=4$ فهرست‌ها از تاریخچه‌ی کاربر هم کم‌طرفدارتر می‌شوند و دقت تکرار حدود یک پنجم افت می‌کند.
+
+\begin{figure}[htbp]
+\begin{latin}\centering
+\begin{tikzpicture}
+\begin{axis}[clean,name=a,scale only axis,width=6.3cm,height=4.9cm,title={\rl{حالت کشف}},title style={font=\small\bfseries},xmajorgrids,
+  xmin=-0.8,xmax=2.05,ymin=11.4,ymax=14.5,xtick={-0.5,0,0.5,1,1.5,2},xticklabel={\fatick[1]{\tick}},ytick={12,13,14},yticklabel={\fatick[0]{\tick}},
+  xlabel={\rl{\lr{PopLift@10} (کمتر بهتر)}},ylabel={\rl{\lr{NDCG@10} (در مقیاس یک‌هزارم)}}]
+\addplot[focus,line width=1.1pt,mark=*,mark size=2.2pt] table[x=pl,y=ndcg] {generated/frontier_novel.dat};
+\addplot[only marks,mark=square*,mark size=2.8pt,muted] table[x=pl,y=ndcg] {generated/frontier_hp_novel.dat};
+\begin{scope}[font=\scriptsize]
+\node[anchor=west] at (axis cs:1.68,13.56) {\lr{H1}}; \node[anchor=north] at (axis cs:1.3755,13.36) {\fa{0.5}};
+\node[anchor=south] at (axis cs:1.0918,13.99) {\textbf{\fa{1}}}; \node[anchor=south] at (axis cs:0.5257,14.12) {\fa{2}};
+\node[anchor=north west] at (axis cs:-0.47,11.85) {\fa{4}};
+\node[anchor=north] at (axis cs:1.5141,12.1) {\lr{H2}}; \node[anchor=north] at (axis cs:0.4504,11.76) {\lr{H3}}; \node[anchor=north] at (axis cs:0.922,13.24) {\lr{H4}};
+\end{scope}
+\end{axis}
+\begin{axis}[clean,at={(a.south east)},xshift=1.2cm,scale only axis,width=6.3cm,height=4.9cm,title={\rl{حالت تکرار}},title style={font=\small\bfseries},xmajorgrids,
+  xmin=-0.6,xmax=2.5,ymin=24.5,ymax=40.5,xtick={-0.5,0,0.5,1,1.5,2,2.5},xticklabel={\fatick[1]{\tick}},ytick={25,30,35,40},yticklabel={\fatick[0]{\tick}},
+  xlabel={\rl{\lr{PopLift@10} (کمتر بهتر)}}]
+\addplot[focus,line width=1.1pt,mark=*,mark size=2.2pt] table[x=pl,y=ndcg] {generated/frontier_repeat.dat};
+\addplot[only marks,mark=square*,mark size=2.8pt,muted] table[x=pl,y=ndcg] {generated/frontier_hp_repeat.dat};
+\begin{scope}[font=\scriptsize]
+\node[anchor=west] at (axis cs:2.1,39.0) {\lr{H1}}; \node[anchor=south] at (axis cs:1.5189,38.4) {\textbf{\fa{1}}};
+\node[anchor=south] at (axis cs:0.929,36.7) {\fa{2}}; \node[anchor=north west] at (axis cs:-0.2,30.8) {\fa{4}};
+\node[anchor=north] at (axis cs:1.928,36.8) {\lr{H2}}; \node[anchor=west] at (axis cs:0.6,25.8) {\lr{H3}}; \node[anchor=north] at (axis cs:1.1188,34.8) {\lr{H4}};
+\end{scope}
+\end{axis}
+\end{tikzpicture}
+\end{latin}
+\caption{مرز دقت و سوگیری. خط آبی بازرتبه‌بندی \lr{H1} با $\lambda$های مختلف است و مربع‌ها مدل \Full{} با ابرپارامترهای دیگر. محورهای عمودی از صفر شروع نمی‌شوند.}
+\label{fig:frontier}
+\end{figure}
+
+\textbf{ابرپارامترها اهرم دوم‌اند.} \lr{H4} فقط در $\alpha$ با \lr{H1} فرق دارد (\fa{10} به‌جای \fa{1}). این مدل در حالت کشف تقریباً همان دقت را دارد (\fa{0.0133} در برابر \fa{0.0136}) ولی \PL{} آن \pct{45} کمتر است (\fa{0.92} در برابر \fa{1.66}). در حالت تکرار دقت آن حدود \pct{10} پایین‌تر است. در اعتبارسنجی هم پنج پیکربندی که دقتشان حداکثر \pct{11} با بهترین فاصله داشت، \PL{} بین \fa{1.41} و \fa{2.54} داشتند. اگر مدل فقط با \nd{} انتخاب شود، این تفاوت بزرگ دیده نمی‌شود.
+
+\begin{answer}{پاسخ پرسش \fa{3}}
+جریمه‌ی محبوبیت با $\lambda=1$ در هر دو حالت ارزیابی، سوگیری را بدون افت معنادار دقت کم می‌کند و به آموزش دوباره نیاز ندارد. در میان مداخله‌هایی که آزمودیم، تغییر داده‌ی آموزش سوگیری را بالا برد و بازرتبه‌بندی آن را پایین آورد.
+\end{answer}
+
+\subsection{پایداری نتایج}
+\label{sec:seeds}
+
+آزمایش اصلی پرسش \fa{2} با سه بذر \ALS{} و یک نمونه‌ی دوم برای \Sub{} تکرار شد. علامت هر چهار اثر در همه‌ی تکرارها ثابت ماند. انحراف معیار بین بذرها هم از خود اثرها بسیار کوچک‌تر است.
+
+\begin{table}[htbp]
+\centering\tablesize
+\caption{پایداری اثرهای پرسش \fa{2} در \lr{H1} و حالت کشف.}
+\label{tab:seeds}
+\resizebox{\textwidth}{!}{\gen{seeds}}
+\end{table}

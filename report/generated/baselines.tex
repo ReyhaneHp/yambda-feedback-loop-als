@@ -1,0 +1,13 @@
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{\thead{حالت تکرار}} & \multicolumn{3}{c}{\thead{حالت کشف}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\thead{مدل} & \lr{NDCG@10} & \lr{Recall@10} & \lr{PopLift} & \lr{NDCG@10} & \lr{Recall@10} & \lr{PopLift} \\
+\midrule
+\lr{Random} & \fa{0.0001} & \fa{0.0000} & \fa{-0.96} & \fa{0.0000} & \fa{0.0000} & \fa{-0.97} \\
+\lr{MostPop} & \fa{0.0168} & \fa{0.0163} & \fa{7.36} & \fa{0.0062} & \fa{0.0069} & \fa{6.70} \\
+\lr{MostPop-org} & \fa{0.0172} & \fa{0.0159} & \fa{7.29} & \fa{0.0058} & \fa{0.0064} & \fa{6.51} \\
+\lr{Recency} & \fa{0.1470} & \fa{0.1528} & \fa{-0.03} & — & — & — \\
+\lr{ALS Full} & \fa{0.0389} & \fa{0.0385} & \fa{2.08} & \fa{0.0136} & \fa{0.0167} & \fa{1.66} \\
+\bottomrule
+\end{tabular}

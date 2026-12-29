@@ -1,0 +1,10 @@
+\begin{tabular}{lccclcccc}
+\toprule
+\thead{نام} & \thead{رتبه} & \thead{$\lambda_{\mathrm{reg}}$} & \thead{$\alpha$} & \thead{دلیل انتخاب} & \thead{\lr{NDCG@10}} & \thead{\lr{PopLift}} & \thead{سهم سر} & \thead{\lr{Coverage@100}} \\
+\midrule
+\lr{H1} & \fa{128} & \fa{0.1} & \fa{1} & بهترین \lr{NDCG@10} در اعتبارسنجی & \fa{0.0136} & \fa{1.66} & \fa{0.61} & \fa{0.047} \\
+\lr{H2} & \fa{64} & \fa{1} & \fa{10} & بهترین پیکربندی با $\alpha=10$ & \fa{0.0122} & \fa{1.51} & \fa{0.54} & \fa{0.054} \\
+\lr{H3} & \fa{64} & \fa{0.1} & \fa{40} & اثر $\alpha$ بزرگ & \fa{0.0118} & \fa{0.45} & \fa{0.29} & \fa{0.067} \\
+\lr{H4} & \fa{128} & \fa{0.1} & \fa{10} & \lr{H1} با $\alpha=10$ & \fa{0.0133} & \fa{0.92} & \fa{0.45} & \fa{0.059} \\
+\bottomrule
+\end{tabular}
