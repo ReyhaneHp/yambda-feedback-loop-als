@@ -180,9 +180,10 @@ Built as a **single self-contained offline HTML + Three.js deck** (zero CDN, zer
 
 | Deliverable | Format | What's inside |
 |---|---|---|
+| 📄 **[Final Report (Persian)](report/Yambda_Final_Report_FA.pdf)** | 23-page LaTeX `.pdf` | Full academic report generated directly from verified CSVs (`report/report.tex` + `build_tables.py`). |
 | 🌐 **[Interactive 3D Web Deck](slides/web3d/Yambda_3D_Presentation.html)** | Single offline `.html` (1.1 MB) | 13 main slides + 18 Q&A appendix slides (`G`), live `λ` / angle / NDCG controls, calm screen-share mode (`M`), built-in teleprompter (`S`) + Q&A drawer (`D`). Source in [`slides/web3d/`](slides/web3d/README.md). |
 | 📊 **[Final PowerPoint Deck](slides/Yambda_Final_Presentation_FA.pptx)** | Editable `.pptx` (Persian RTL) | 13 active slides + 22 hidden Q&A backup slides (35 total), conversational speaker notes. |
-| 📄 **[Active-Only PDF Backup](slides/Yambda_Final_Presentation_FA.pdf)** | 13-page `.pdf` | Instant preview directly in GitHub or upload-ready for online classes. |
+| 📑 **[Active-Only PDF Backup](slides/Yambda_Final_Presentation_FA.pdf)** | 13-page `.pdf` | Instant preview directly in GitHub or upload-ready for online classes. |
 
 ## 🗂️ Repository layout
 
@@ -191,6 +192,7 @@ src/fbloop/        16-module package: ingest, split, ALS, metrics, rerank, repor
 scripts/           01_ingest → 09_topk_timing  (run in order)
 results/           metrics.csv · SUMMARY.md · tables/ · runs.jsonl · checks.jsonl
 figures/           all analysis plots + 3D presentation previews
+report/            final 23-page Persian LaTeX report + PDF (Yambda_Final_Report_FA.pdf)
 slides/            interactive 3D HTML deck (web3d/) · final Persian PPTX & 13-page PDF
 docs/              ARCHITECTURE · REVIEW_1/2 · IMPLEMENTATION_NOTES · CHANGES_v2
                    explainer/ (29-page Persian guide) · proposal/ (Persian proposal)
@@ -252,6 +254,7 @@ One test day only · no impression logs (we see consumption, not exposure, so fi
 
 ## 📚 Learn more
 
+- 📄 **[Final Persian Report (23-page LaTeX PDF)](report/Yambda_Final_Report_FA.pdf)** ([LaTeX source](report/report.tex))
 - 🎬 **[Interactive 3D Web Presentation](slides/web3d/Yambda_3D_Presentation.html)** ([source & controls](slides/web3d/README.md)) · **[Final PowerPoint](slides/Yambda_Final_Presentation_FA.pptx)** · **[13-page PDF](slides/Yambda_Final_Presentation_FA.pdf)**
 - 📘 **[Complete Persian guide (Word)](docs/explainer/Yambda_Project_Guide_FA.docx)** · [PDF](docs/explainer/Yambda_Project_Guide_FA.pdf) – the whole project from first principles, 29 pages.
 - 📝 **[Persian proposal](docs/proposal/Yambda_Project_Proposal_FA.docx)** – one-page proposal: problem, research questions and hypotheses, data, method, technology ([PDF](docs/proposal/Yambda_Project_Proposal_FA.pdf)).
@@ -270,7 +273,7 @@ One test day only · no impression logs (we see consumption, not exposure, so fi
 - **RQ3:** بازرتبه‌بندی ساده با جریمه‌ی محبوبیت (`λ = 1`)، سوگیری را از ۱٫۶۶ به ۱٫۰۹ می‌رساند و پوشش کاتالوگ را ۳۰٪ بیشتر می‌کند، بدون افت معنادار دقت.
 - **کلان‌داده:** کل خط لوله روی یک لپ‌تاپ ۱۶ گیگابایتی در ۵۸ دقیقه با صفر spill اجرا می‌شود و top-100 با `mapInPandas` + `NumPy` ۳٫۷ برابر سریع‌تر از تابع داخلی Spark است.
 
-🎬 ارائه‌ی تعاملی سه‌بعدی: [`slides/web3d/Yambda_3D_Presentation.html`](slides/web3d/Yambda_3D_Presentation.html) · اسلاید PDF: [`slides/Yambda_Final_Presentation_FA.pdf`](slides/Yambda_Final_Presentation_FA.pdf) · راهنمای کامل فارسی: [`docs/explainer/Yambda_Project_Guide_FA.docx`](docs/explainer/Yambda_Project_Guide_FA.docx)
+📄 گزارش نهایی (۲۳ صفحه): [`report/Yambda_Final_Report_FA.pdf`](report/Yambda_Final_Report_FA.pdf) · 🎬 ارائه‌ی تعاملی سه‌بعدی: [`slides/web3d/Yambda_3D_Presentation.html`](slides/web3d/Yambda_3D_Presentation.html) · اسلاید PDF: [`slides/Yambda_Final_Presentation_FA.pdf`](slides/Yambda_Final_Presentation_FA.pdf) · راهنمای کامل فارسی: [`docs/explainer/Yambda_Project_Guide_FA.docx`](docs/explainer/Yambda_Project_Guide_FA.docx)
 
 </div>
 
