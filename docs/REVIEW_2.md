@@ -1,7 +1,7 @@
 # REVIEW 2: verification of v2 and a check of the scientific story (2026-12-04)
 
 Scope: the CHANGES_v2 implementation (novel mode, `rec` target, `full_sub`, fallbacks, B1–B5 fixes, `08_report.py`), every table in `results/tables/`, `results/SUMMARY.md`, and the figures.
-Method: I read the code. I recomputed headline numbers in pandas from the saved recs, processed tables and per-user files, without Spark. I also ran three small extra analyses: the RQ1 decomposition, the RQ2 per-user mechanism, and PopLift relative to each model's actual input. The scratch scripts are in `/private/tmp/claude-501/s/421956026248/scratchpad/`. I did not edit any source or result file.
+Method: I read the code. I recomputed headline numbers in pandas from the saved recs, processed tables and per-user files, without Spark. I also ran three small extra analyses: the RQ1 decomposition, the RQ2 per-user mechanism, and PopLift relative to each model's actual input. The scratch scripts were temporary files outside this repo. I did not edit any source or result file.
 
 ---
 
